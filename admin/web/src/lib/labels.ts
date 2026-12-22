@@ -40,10 +40,14 @@ export const LABELS: Record<string, Dict> = {
     facility: ['منشأة', 'green'], report: ['بلاغ', 'red'], settings: ['إعدادات', 'gray'], catalog: ['كتالوج', 'teal'],
     content: ['محتوى', 'teal'], ban: ['حظر', 'red'], broadcast: ['إشعار جماعي', 'blue'],
     campaign: ['حملة تبرع', 'amber'],
+    // action prefixes that are not audit_target values
+    stock: ['مخزون', 'teal'], document: ['مستند طبي', 'gray'],
   },
   page_slug: {
     about_us: ['من نحن', 'gray'], about_app: ['عن التطبيق', 'gray'], privacy: ['سياسة الخصوصية', 'gray'],
     security: ['الأمان', 'gray'], terms: ['الشروط والأحكام', 'gray'], medical: ['إخلاء المسؤولية الطبية', 'gray'],
+    transparency: ['الشفافية: كيف نعمل', 'gray'], donation_policy: ['سياسة التبرع بالأدوية', 'gray'],
+    team: ['فريقنا', 'gray'],
   },
 };
 
@@ -62,6 +66,8 @@ export function actionText(action: string): string {
     role_changed: 'تغيير دور', status_changed: 'تغيير حالة', banned: 'حظر', unbanned: 'رفع حظر', deleted: 'حذف', resolved: 'حل',
     saved: 'حفظ', replied: 'رد', settings: 'إعدادات', update: 'تعديل', app: 'تعديل إعدادات التطبيق', logo: 'تغيير الشعار',
     logo_removed: 'إزالة الشعار', sent: 'إرسال', active: 'نشر', ended: 'إنهاء', expiry_jobs: 'تنبيهات الصلاحية', contact: 'تعديل بيانات التواصل', page: 'تعديل صفحة', help: 'تعديل محتوى', delete: 'حذف',
+    reserve: 'حجز كمية', release: 'إلغاء حجز', view: 'اطلاع', super_admin_on: 'منح صلاحية المدير الرئيسي',
+    super_admin_off: 'إزالة صلاحية المدير الرئيسي', ban: 'حظر', assign: 'إسناد', deletion_requested: 'طلب حذف الحساب',
   };
   const t = LABELS.audit_target[target]?.[0];
   const v = verbs[verb ?? ''];

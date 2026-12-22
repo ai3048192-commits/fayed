@@ -21,7 +21,7 @@ const ENUMS = [
     'ban_request_status' => ['pending', 'approved', 'rejected'],
     'audit_target' => ['request', 'donation', 'user', 'professional', 'facility', 'report', 'settings',
                        'catalog', 'content', 'ban', 'broadcast', 'campaign'],
-    'page_slug' => ['about_us', 'about_app', 'privacy', 'security', 'terms', 'medical'],
+    'page_slug' => ['about_us', 'about_app', 'privacy', 'security', 'terms', 'medical', 'transparency', 'donation_policy'],
 ];
 
 function send_json(mixed $data, int $status = 200): never

@@ -32,6 +32,7 @@ return function (Router $r): void {
         $pro = $q['pro']['rows'][0] ?? null;
         $licenses = ($pro && $pro['license_files'] > 0)
             ? signed_urls('licenses', array_map(fn ($i) => "$id/$i", range(0, $pro['license_files'] - 1))) : [];
+        log_document_access('license', $id, count($licenses));
         $email = null;
         try {
             foreach (rpc('admin_search_users', ['p_query' => $u['display_name']]) ?: [] as $row) {
@@ -49,6 +50,21 @@ return function (Router $r): void {
         'p_user_id' => $id, 'p_role' => in_str('role'), 'p_status' => in_str('status'),
         'p_facility_id' => opt_uuid(in_str('facility_id')), 'p_reason' => in_str('reason'),
     ]), 'تم تحديث الحساب.'));
+
+    // Super admin only (checked again by the database).
+    $r->post('/users/{id}/super-admin', fn (string $id) => admin_act(fn () => rpc('admin_set_super_admin', [
+        'p_user_id' => $id, 'p_on' => in_bool('on'), 'p_reason' => in_str('reason'),
+    ]), 'تم تحديث صلاحية المدير الرئيسي.'));
+
+    // Assistant admin areas (super admin only; null = full admin).
+    $r->post('/users/{id}/scopes', function (string $id) {
+        require_admin();
+        $raw = body()['scopes'] ?? null;
+        if ($raw !== null && (!is_array($raw) || array_filter($raw, fn ($s) => !is_string($s)))) json_error('صلاحيات غير صالحة.');
+        act(fn () => rpc('admin_set_admin_scopes', [
+            'p_user_id' => $id, 'p_scopes' => $raw === null ? null : array_values($raw), 'p_reason' => in_str('reason'),
+        ]), 'تم تحديث صلاحيات المدير.');
+    });
 
     $r->post('/users/{id}/verify', fn (string $id) => admin_act(fn () => rpc('admin_verify_professional', [
         'p_user_id' => $id, 'p_verified' => in_bool('verified'), 'p_reason' => in_str('reason'),
@@ -79,6 +95,25 @@ return function (Router $r): void {
         foreach ($rows as &$row) $row['staff'] = $staff[$row['id']] ?? 0;
         unset($row);
         send_json(paged($rows, $total, $page, $size));
+    });
+
+    // Facility staff, activity report and stock (20261222400000).
+    $r->get('/facilities/{id}/staff', function (string $id) {
+        require_admin();
+        act(fn () => rpc('admin_facility_staff', ['p_facility' => $id]), '');
+    });
+
+    $r->get('/facilities/{id}/report', function (string $id) {
+        require_admin();
+        $days = max(1, min(365, (int) qs('days', '30')));
+        act(fn () => rpc('staff_facility_report', ['p_facility' => $id, 'p_days' => $days]), '');
+    });
+
+    $r->get('/facilities/{id}/inventory', function (string $id) {
+        require_admin();
+        $view = qs('view', 'available');
+        if (!in_array($view, ['available', 'incoming', 'expiring', 'all'], true)) $view = 'available';
+        act(fn () => rpc('staff_inventory', ['p_facility' => $id, 'p_view' => $view]), '');
     });
 
     $r->post('/facilities/{id}/status', fn (string $id) => admin_act(fn () => rpc('admin_set_facility_status', [

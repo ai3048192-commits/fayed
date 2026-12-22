@@ -225,6 +225,20 @@ function rpc(string $fn, array $args = []): mixed
     return sb_http('POST', '/rest/v1/rpc/' . $fn, (object) $args, current_token())[1];
 }
 
+/**
+ * Record that the admin opened someone's medical / identity documents
+ * (log_document_access: owner views are skipped, repeats within 10 minutes
+ * collapse). Best effort: a logging failure never blocks the page, and older
+ * databases without the function are ignored.
+ */
+function log_document_access(string $kind, string $ref, int $files): void
+{
+    if ($files <= 0) return;
+    try {
+        rpc('log_document_access', ['p_kind' => $kind, 'p_ref' => $ref, 'p_files' => $files]);
+    } catch (SupabaseError) { /* not fatal */ }
+}
+
 // --------------------------------------------------------------- Storage ----
 /** @return list<string> signed URLs (5 minutes) for the files the admin may read */
 function signed_urls(string $bucket, array $paths): array

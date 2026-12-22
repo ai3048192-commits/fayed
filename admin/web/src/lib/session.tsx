@@ -5,6 +5,10 @@ import { api, setCsrf, ApiError } from './api';
 
 export type Session = {
   user: { id: string; name: string; email: string };
+  /** May grant or remove the admin role (the database enforces it too). */
+  super_admin?: boolean;
+  /** Assistant admin areas; null/undefined = full admin. */
+  admin_scopes?: string[] | null;
   mfa_required: boolean;
   aal: string;
   csrf: string;

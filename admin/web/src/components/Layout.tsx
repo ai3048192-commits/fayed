@@ -5,7 +5,7 @@ import {
   LayoutDashboard, Users, Building2, ClipboardList, HeartHandshake, Pill, Flag, MessageSquareText, Ban,
   FileText, History, Settings, LogOut, Moon, Sun, Search, PanelRightClose, PanelRightOpen, Menu, Command, ArrowLeft,
   Bell, ChevronDown, ChevronLeft, Maximize2, Minimize2, Palette, UserCircle, X, AlertTriangle, UserCheck, UserX, Sparkles,
-  Smartphone, Megaphone, Wrench, Send, Target, BarChart3,
+  Smartphone, Megaphone, Wrench, Send, Target, BarChart3, Radar, Boxes,
 } from 'lucide-react';
 import { api } from '../lib/api';
 import { useSession } from '../lib/session';
@@ -14,24 +14,27 @@ import { BrandLogo, useBrand } from '../lib/brand';
 import { Avatar, spring } from './ui';
 
 type Stats = Record<string, number>;
-type NavItem = { to: string; text: string; icon: ComponentType<{ size?: number }>; badge?: string; group: string };
+/** scope: assistant admins see the item only with that area (the database enforces it anyway). */
+type NavItem = { to: string; text: string; icon: ComponentType<{ size?: number }>; badge?: string; group: string; scope?: string };
 
 export const NAV: NavItem[] = [
   { to: '/', text: 'نظرة عامة', icon: LayoutDashboard, group: 'الرئيسية' },
+  { to: '/operations', text: 'مركز العمليات', icon: Radar, group: 'الرئيسية' },
   { to: '/requests', text: 'طلبات الأدوية', icon: ClipboardList, badge: 'open_requests', group: 'العمليات' },
   { to: '/donations', text: 'التبرعات', icon: HeartHandshake, badge: 'donations_pending', group: 'العمليات' },
   { to: '/catalog', text: 'الأدوية المتاحة', icon: Pill, group: 'العمليات' },
+  { to: '/inventory', text: 'المخزون', icon: Boxes, group: 'العمليات' },
   { to: '/campaigns', text: 'حملات التبرع', icon: Target, group: 'العمليات' },
   { to: '/insights', text: 'التقارير والإحصاءات', icon: BarChart3, group: 'العمليات' },
   { to: '/users', text: 'المستخدمون', icon: Users, badge: 'pending_accounts', group: 'الأشخاص' },
   { to: '/facilities', text: 'المنشآت', icon: Building2, badge: 'pending_facilities', group: 'الأشخاص' },
   { to: '/reports', text: 'البلاغات', icon: Flag, badge: 'open_reports', group: 'الإشراف' },
   { to: '/feedback', text: 'الشكاوى والاقتراحات', icon: MessageSquareText, badge: 'open_feedback', group: 'الإشراف' },
-  { to: '/bans', text: 'الحظر', icon: Ban, badge: 'pending_bans', group: 'الإشراف' },
-  { to: '/broadcast', text: 'إرسال إشعار', icon: Send, group: 'النظام' },
-  { to: '/content', text: 'محتوى التطبيق', icon: FileText, group: 'النظام' },
+  { to: '/bans', text: 'الحظر', icon: Ban, badge: 'pending_bans', group: 'الإشراف', scope: 'moderation' },
+  { to: '/broadcast', text: 'إرسال إشعار', icon: Send, group: 'النظام', scope: 'broadcast' },
+  { to: '/content', text: 'محتوى التطبيق', icon: FileText, group: 'النظام', scope: 'content' },
   { to: '/audit', text: 'سجل العمليات', icon: History, group: 'النظام' },
-  { to: '/settings', text: 'الإعدادات', icon: Settings, group: 'النظام' },
+  { to: '/settings', text: 'الإعدادات', icon: Settings, group: 'النظام', scope: 'settings' },
 ];
 
 export default function Layout() {
@@ -86,7 +89,9 @@ export default function Layout() {
   }, []);
 
   const current = NAV.find((n) => (n.to === '/' ? loc.pathname === '/' : loc.pathname.startsWith(n.to)));
-  const groups = useMemo(() => [...new Set(NAV.map((n) => n.group))], []);
+  const scopes = session?.admin_scopes ?? null;
+  const nav = useMemo(() => NAV.filter((n) => !n.scope || scopes === null || scopes.includes(n.scope)), [scopes]);
+  const groups = useMemo(() => [...new Set(nav.map((n) => n.group))], [nav]);
   const sectionKey = '/' + (loc.pathname.split('/')[1] ?? '');
   const alerts = ALERTS.filter((a) => (stats[a.k] ?? 0) > 0);
   const alertTotal = alerts.reduce((n, a) => n + (stats[a.k] ?? 0), 0);
@@ -109,7 +114,7 @@ export default function Layout() {
           {groups.map((g) => (
             <div key={g} className="nav-group">
               <div className="nav-group-title">{g}</div>
-              {NAV.filter((n) => n.group === g).map((n) => {
+              {nav.filter((n) => n.group === g).map((n) => {
                 const count = n.badge ? stats[n.badge] ?? 0 : 0;
                 const active = current?.to === n.to;
                 return (

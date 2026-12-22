@@ -848,3 +848,21 @@ select { cursor: pointer; appearance: none; padding-inline-start: 12px; padding-
   .kpis { grid-template-columns: repeat(4, 1fr); }
   body { background: #fff !important; }
 }
+
+/* ---- operations center & stock matching (inventory_matching_ops) ---- */
+.ops-count { font-size: 22px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ops-count.zero { color: var(--muted); font-weight: 600; }
+.ops-hint { margin: 0 0 10px; font-size: 13px; }
+.ops-clear { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--green); font-size: 13px; font-weight: 600; }
+.match-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.match { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--surface); display: grid; gap: 8px; }
+.match.exact { border-color: color-mix(in srgb, var(--green) 45%, var(--line)); }
+.match-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.match-head b { flex: 1; min-width: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2, var(--ink)); }
+.chip.ok { background: var(--green-bg); color: var(--green); }
+.chip.diff { background: var(--amber-bg); color: var(--amber); }
+.match-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.match-foot input { width: 84px; }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }

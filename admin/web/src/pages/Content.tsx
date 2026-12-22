@@ -10,7 +10,7 @@ import { Badge, Button, Card, Empty, ErrorBox, Field, Modal, PageHeader, Segment
 type Page = { slug: string; title_ar: string; title_en: string; body_ar: string; body_en: string; updated_at: string };
 type Help = { id: string; kind: 'faq' | 'guide'; title_ar: string; body_ar: string; title_en: string; body_en: string; sort_order: number; published: boolean };
 type Contact = Record<string, string | null>;
-const SLUGS = ['about_us', 'about_app', 'privacy', 'security', 'terms', 'medical'];
+const SLUGS = ['about_us', 'about_app', 'team', 'transparency', 'donation_policy', 'privacy', 'security', 'terms', 'medical'];
 
 export default function Content() {
   const { data, error, loading } = useApi<{ pages: Page[]; help: Help[]; contact: Contact | null }>('/content', undefined, { live: false });

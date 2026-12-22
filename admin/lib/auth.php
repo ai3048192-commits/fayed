@@ -60,6 +60,44 @@ function load_admin_profile(string $userId): ?array
     return ($p && $p['role'] === 'admin' && $p['account_status'] === 'active') ? $p : null;
 }
 
+/**
+ * Whether the signed-in admin is a super admin (may grant or remove the admin
+ * role) and, for an assistant admin, the areas they may act on (null = all).
+ * Read separately so the panel keeps working before the migrations that add
+ * the columns; the database enforces the rules either way.
+ */
+function session_admin_level(): void
+{
+    if (empty($_SESSION['user_id'])) return;
+    if (($_SESSION['super_checked_at'] ?? 0) >= time() - 60) return;
+    $_SESSION['super_admin'] = false;
+    $_SESSION['admin_scopes'] = null;
+    try {
+        $p = db_one('profiles', 'select=is_super_admin,admin_scopes&id=eq.' . q($_SESSION['user_id']));
+        $_SESSION['super_admin'] = (bool) ($p['is_super_admin'] ?? false);
+        $_SESSION['admin_scopes'] = is_array($p['admin_scopes'] ?? null) ? array_values($p['admin_scopes']) : null;
+    } catch (SupabaseError) {
+        try {
+            $p = db_one('profiles', 'select=is_super_admin&id=eq.' . q($_SESSION['user_id']));
+            $_SESSION['super_admin'] = (bool) ($p['is_super_admin'] ?? false);
+        } catch (SupabaseError) { /* database before 20261222200000 */ }
+    }
+    $_SESSION['super_checked_at'] = time();
+}
+
+function session_is_super_admin(): bool
+{
+    session_admin_level();
+    return (bool) ($_SESSION['super_admin'] ?? false);
+}
+
+/** @return list<string>|null null = full admin */
+function session_admin_scopes(): ?array
+{
+    session_admin_level();
+    return ($_SESSION['super_admin'] ?? false) ? null : ($_SESSION['admin_scopes'] ?? null);
+}
+
 function mfa_required(): bool
 {
     $s = db_one('platform_settings', 'select=require_admin_mfa');
@@ -74,6 +112,8 @@ function session_payload(): array
             'name' => $_SESSION['profile']['display_name'] ?? '',
             'email' => $_SESSION['email'] ?? '',
         ],
+        'super_admin' => session_is_super_admin(),
+        'admin_scopes' => session_admin_scopes(),
         'mfa_required' => (bool) ($_SESSION['mfa_required'] ?? false),
         'aal' => $_SESSION['aal'] ?? 'aal1',
         'csrf' => csrf_token(),

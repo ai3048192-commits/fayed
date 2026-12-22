@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Users as UsersIcon, BadgeCheck, ShieldOff, FileText, Ban, UserX, ClipboardList, HeartHandshake } from 'lucide-react';
+import { Users as UsersIcon, BadgeCheck, ShieldOff, FileText, Ban, UserX, ClipboardList, HeartHandshake, Crown } from 'lucide-react';
 import { useApi, useFilters } from '../lib/hooks';
-import { useAction } from '../lib/session';
+import { useAction, useSession } from '../lib/session';
 import { label, options } from '../lib/labels';
 import { ago, fmtDate } from '../lib/format';
 import type { Paged } from '../lib/api';
@@ -79,6 +79,8 @@ function UserDetail({ id }: { id: string }) {
   const [proReason, setProReason] = useState('');
   const [banOpen, setBanOpen] = useState(false);
   const [banReason, setBanReason] = useState('');
+  const [superReason, setSuperReason] = useState('');
+  const { session } = useSession();
   if (error) return <ErrorBox text={error} />;
   if (loading || !data) return <SkeletonRows rows={8} cols={2} />;
   const u = data.user;
@@ -136,6 +138,27 @@ function UserDetail({ id }: { id: string }) {
         )}
       </Card>
 
+      {u.role === 'admin' && (
+        <Card title="المدير الرئيسي" icon={<Crown size={17} />} actions={u.is_super_admin ? <Badge t="red">مدير رئيسي</Badge> : <Badge t="gray">{u.admin_scopes ? 'مدير مساعد' : 'مدير'}</Badge>}>
+          {!session?.super_admin ? (
+            <p className="muted">منح صلاحية المدير أو سحبها وتعديل حسابات المديرين متاحة للمدير الرئيسي فقط.</p>
+          ) : (
+            <form className="stack" onSubmit={async (e) => {
+              e.preventDefault();
+              if (await run(`/users/${id}/super-admin`, { on: !u.is_super_admin, reason: superReason })) setSuperReason('');
+            }}>
+              <p className="muted">المدير الرئيسي يستطيع إضافة مديرين وإيقافهم. لا يمكن إزالة آخر مدير رئيسي.</p>
+              <Field label="السبب (يُسجَّل)"><input required minLength={3} maxLength={500} value={superReason} onChange={(e) => setSuperReason(e.target.value)} /></Field>
+              <Button variant={u.is_super_admin ? 'danger' : 'primary'} loading={busy} icon={<Crown size={16} />}>
+                {u.is_super_admin ? 'إزالة صفة المدير الرئيسي' : 'جعله مديرًا رئيسيًا'}
+              </Button>
+            </form>
+          )}
+        </Card>
+      )}
+
+      {u.role === 'admin' && !u.is_super_admin && session?.super_admin && <ScopesCard id={id} scopes={u.admin_scopes ?? null} />}
+
       {data.pro && (
         <Card title="الملف المهني" icon={<BadgeCheck size={17} />} actions={data.pro.verified ? <Badge t="green">موثّق</Badge> : <Badge t="amber">غير موثّق</Badge>}>
           <Info rows={[
@@ -179,5 +202,37 @@ function UserDetail({ id }: { id: string }) {
         </form>
       </Modal>
     </div>
+  );
+}
+
+// Assistant admin areas (super admin only; the database enforces them).
+const SCOPES: [string, string][] = [
+  ['users', 'المستخدمون والتراخيص'], ['facilities', 'اعتماد المنشآت'], ['content', 'محتوى التطبيق'],
+  ['settings', 'الإعدادات وتشغيل الصرف'], ['broadcast', 'إرسال الإشعارات'], ['moderation', 'البلاغات والشكاوى والحظر'],
+  ['campaigns', 'حملات التبرع'],
+];
+
+function ScopesCard({ id, scopes }: { id: string; scopes: string[] | null }) {
+  const { run, busy } = useAction();
+  const [limited, setLimited] = useState(scopes !== null);
+  const [sel, setSel] = useState<string[]>(scopes ?? []);
+  const [reason, setReason] = useState('');
+  return (
+    <Card title="صلاحيات المدير" icon={<Crown size={17} />} actions={scopes ? <Badge t="amber">مدير مساعد</Badge> : <Badge t="green">كل الصلاحيات</Badge>}>
+      <form className="stack" onSubmit={async (e) => {
+        e.preventDefault();
+        if (await run(`/users/${id}/scopes`, { scopes: limited ? sel : null, reason })) setReason('');
+      }}>
+        <p className="muted">المدير المساعد يتابع الطلبات والتبرعات والتقارير، ولا ينفّذ إلا المجالات المحددة هنا.</p>
+        <label className="check"><input type="checkbox" checked={limited} onChange={(e) => setLimited(e.target.checked)} /> مدير مساعد بصلاحيات محددة</label>
+        {limited && SCOPES.map(([k, t]) => (
+          <label key={k} className="check">
+            <input type="checkbox" checked={sel.includes(k)} onChange={(e) => setSel(e.target.checked ? [...sel, k] : sel.filter((x) => x !== k))} /> {t}
+          </label>
+        ))}
+        <Field label="السبب (يُسجَّل)"><input required minLength={3} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} /></Field>
+        <Button variant="primary" loading={busy} icon={<Crown size={16} />}>حفظ الصلاحيات</Button>
+      </form>
+    </Card>
   );
 }

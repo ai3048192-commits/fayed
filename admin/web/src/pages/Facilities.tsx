@@ -6,6 +6,7 @@ import { useAction } from '../lib/session';
 import { label, options } from '../lib/labels';
 import { ago, fmtDate } from '../lib/format';
 import type { Paged } from '../lib/api';
+import { FacilityPanel } from './Inventory';
 import { Badge, Button, Card, Empty, ErrorBox, Field, Modal, ExportButton, PageHeader, Pager, SearchInput, Segmented, Select, SkeletonRows, spring } from '../components/ui';
 
 type Facility = {
@@ -16,7 +17,7 @@ type Facility = {
 export default function Facilities() {
   const f = useFilters(['q', 'type', 'status'] as const);
   const { data, error, loading } = useApi<Paged<Facility>>('/facilities', { ...f.values, page: f.page });
-  const [edit, setEdit] = useState<{ f: Facility; mode: 'status' | 'location'; to?: string } | null>(null);
+  const [edit, setEdit] = useState<{ f: Facility; mode: 'status' | 'location' | 'panel'; to?: string } | null>(null);
 
   return (
     <>
@@ -57,15 +58,17 @@ export default function Facilities() {
                   {x.status === 'approved' && <Button variant="danger" onClick={() => setEdit({ f: x, mode: 'status', to: 'suspended' })}>إيقاف</Button>}
                   {x.status === 'pending' && <Button onClick={() => setEdit({ f: x, mode: 'status', to: 'rejected' })}>رفض</Button>}
                   <Button variant="ghost" icon={<MapPin size={15} />} onClick={() => setEdit({ f: x, mode: 'location' })}>الموقع</Button>
+                  <Button variant="ghost" icon={<Users size={15} />} onClick={() => setEdit({ f: x, mode: 'panel' })}>الفريق والمخزون</Button>
                 </div>
               </motion.div>
             ))}
           </div>
         )}
       {data && <Pager page={data.page} pages={data.pages} total={data.total} onPage={(p) => f.set({ page: String(p) })} />}
-      <Modal open={!!edit} onClose={() => setEdit(null)} title={edit ? (edit.mode === 'status' ? `تغيير حالة: ${edit.f.name}` : `موقع ومواعيد: ${edit.f.name}`) : ''}>
+      <Modal open={!!edit} onClose={() => setEdit(null)} title={edit ? (edit.mode === 'status' ? `تغيير حالة: ${edit.f.name}` : edit.mode === 'panel' ? `الفريق والتقرير والمخزون: ${edit.f.name}` : `موقع ومواعيد: ${edit.f.name}`) : ''}>
         {edit?.mode === 'status' && <StatusForm f={edit.f} initial={edit.to!} done={() => setEdit(null)} />}
         {edit?.mode === 'location' && <LocationForm f={edit.f} done={() => setEdit(null)} />}
+        {edit?.mode === 'panel' && <FacilityPanel facility={edit.f.id} />}
       </Modal>
     </>
   );

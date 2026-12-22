@@ -69,6 +69,7 @@ return function (Router $r): void {
         $rx = $req['prescription_files'] > 0
             ? signed_urls('prescriptions', array_map(fn ($i) => $req['beneficiary_id'] . "/$id/$i", range(0, $req['prescription_files'] - 1)))
             : [];
+        log_document_access('prescription', $id, count($rx));
         $targets = admin_request_targets($req['status']);
         if (!dispensing_enabled()) $targets = array_values(array_diff($targets, ['fulfilled']));
         send_json([
@@ -98,6 +99,41 @@ return function (Router $r): void {
         'p_facility_id' => opt_uuid(in_str('facility_id')), 'p_reason' => in_str('reason'),
     ]), 'تم الإسناد.'));
 
+    // ------------------------------------------- matching & reservations
+    // Suggestions only: the database never substitutes a medicine by itself,
+    // and an admin can reserve exact matches only (substitutes need the
+    // facility's pharmacist). See staff_match_candidates / staff_reserve_stock.
+    $r->get('/requests/{id}/match', function (string $id) {
+        require_admin();
+        if (!is_uuid($id)) json_error('معرّف غير صالح');
+        try {
+            send_json(rpc('staff_match_candidates', ['p_request' => $id, 'p_limit' => 20]));
+        } catch (SupabaseError $e) {
+            json_error($e->getMessage(), $e->status >= 400 && $e->status < 500 ? 422 : 502);
+        }
+    });
+
+    $r->post('/requests/{id}/reserve', fn (string $id) => admin_act(fn () => rpc('staff_reserve_stock', [
+        'p_request' => $id, 'p_donation' => opt_uuid(in_str('donation_id')),
+        'p_quantity' => (int) in_str('quantity', '0'), 'p_substitution_note' => null,
+    ]), 'تم حجز الكمية للطلب.'));
+
+    $r->post('/requests/{id}/release', fn (string $id) => admin_act(fn () => rpc('staff_release_reservation', [
+        'p_request' => $id, 'p_reason' => in_str('reason'),
+    ]), 'تم إلغاء الحجز وإعادة الكمية للمخزون.'));
+
+    // ------------------------------------------------- operations center
+    $r->get('/operations-center', function () {
+        require_admin();
+        try {
+            send_json(rpc('admin_operations_center'));
+        } catch (SupabaseError $e) {
+            // Before migration 20261222200000 the function does not exist yet.
+            json_error($e->status === 404 ? 'شغّل ملف قاعدة البيانات 20261222200000_inventory_matching_ops.sql أولًا.' : $e->getMessage(),
+                $e->status >= 400 && $e->status < 500 ? 422 : 502);
+        }
+    });
+
     $r->post('/requests/{id}/note', fn (string $id) => admin_act(
         fn () => db_insert('request_notes', ['request_id' => $id, 'body' => in_str('body')]), 'تمت إضافة الملاحظة.'));
 
@@ -124,6 +160,7 @@ return function (Router $r): void {
         $photos = $d['photo_count'] > 0
             ? signed_urls('donation-photos', array_map(fn ($i) => $d['donor_id'] . "/$id/$i", range(0, $d['photo_count'] - 1)))
             : [];
+        log_document_access('donation_photo', $id, count($photos));
         $audit = db_select('audit_logs', 'select=id,action,reason,actor_role,created_at&target_type=eq.donation&target_id=eq.' . $id . '&order=created_at.desc');
         $targets = donation_targets($d['status']);
         if (!dispensing_enabled()) $targets = array_values(array_diff($targets, ['dispensed']));

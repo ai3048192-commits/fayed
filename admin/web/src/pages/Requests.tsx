@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ClipboardList, AlertTriangle, FileImage, Phone, Send, UserCog, StickyNote, Route as RouteIcon, ShieldAlert } from 'lucide-react';
+import {
+  ClipboardList, AlertTriangle, FileImage, Phone, Send, UserCog, StickyNote, Route as RouteIcon, ShieldAlert, PackageSearch, PackageCheck, Undo2,
+} from 'lucide-react';
 import { useApi, useFilters } from '../lib/hooks';
 import { useAction } from '../lib/session';
 import { label, options } from '../lib/labels';
@@ -101,13 +103,14 @@ function RequestDetail({ id }: { id: string }) {
       </motion.div>
       {r.risk_flags.length > 0 && <div className="alert warn"><ShieldAlert size={18} /> مؤشرات خطر: {r.risk_flags.join('، ')}</div>}
       <Segmented id="rqd" value={tab} onChange={setTab} items={[
-        { value: 'info', text: 'التفاصيل' }, { value: 'act', text: 'الإجراءات' },
+        { value: 'info', text: 'التفاصيل' }, { value: 'act', text: 'الإجراءات' }, { value: 'stock', text: 'المخزون' },
         { value: 'flow', text: 'المسار', count: data.events.length }, { value: 'notes', text: 'ملاحظات', count: data.notes.length },
       ]} />
       <AnimatePresence mode="wait">
         <motion.div key={tab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.18 }}>
           {tab === 'info' && <RequestInfo data={data} />}
           {tab === 'act' && <RequestActions data={data} />}
+          {tab === 'stock' && <RequestStock id={id} />}
           {tab === 'flow' && (
             <ol className="timeline">
               {data.events.map((e, i) => (
@@ -222,6 +225,94 @@ function RequestActions({ data }: { data: Detail }) {
           </form>
         </Card>
       )}
+    </div>
+  );
+}
+
+type Candidate = {
+  donation_id: string; medicine_name: string; active_ingredient: string | null; strength: string | null; dosage_form: string;
+  expiry_year: number; expiry_month: number; months_left: number; free_quantity: number; suggested_quantity: number;
+  facility_name: string; same_facility: boolean; match_kind: 'exact' | 'substitute'; reasons: string[]; differences: string[];
+};
+type Match = {
+  request: { id: string; status: string; quantity: number };
+  reservation: null | { quantity: number; match_kind: string; substitution_note: string | null; medicine_name: string; strength: string | null;
+    dosage_form: string; expiry_year: number; expiry_month: number; facility_name: string; reserved_role: string; reserved_at: string };
+  can_reserve: boolean; can_approve_substitute: boolean; candidates: Candidate[];
+};
+
+const RESERVABLE = ['under_review', 'pharmacy_review', 'approved'];
+
+/** Suggestions from staff_match_candidates; the reservation itself is atomic in the database. */
+function RequestStock({ id }: { id: string }) {
+  const { data, error, loading, reload } = useApi<Match>(`/requests/${id}/match`);
+  const { run, busy } = useAction();
+  const [qty, setQty] = useState<Record<string, number>>({});
+  const [why, setWhy] = useState('');
+  if (loading) return <SkeletonRows rows={3} cols={2} />;
+  if (error) return <ErrorBox text={error} />;
+  if (!data) return null;
+  const res = data.reservation;
+  const open = RESERVABLE.includes(data.request.status);
+
+  return (
+    <div className="stack">
+      <div className="alert"><ShieldAlert size={18} /> المطابقة اقتراحات فقط. أي اختلاف في الاسم أو التركيز أو الشكل الدوائي يحتاج قرار صيدلي المنشأة من التطبيق، والمدير يحجز المطابق تمامًا فقط.</div>
+      {res ? (
+        <Card title="الحجز الحالي" icon={<PackageCheck size={17} />} actions={<Badge t={res.match_kind === 'exact' ? 'green' : 'amber'}>{res.match_kind === 'exact' ? 'مطابق' : 'بديل معتمد'}</Badge>}>
+          <Info rows={[
+            ['الدواء', `${res.medicine_name} ${res.strength ?? ''} — ${res.dosage_form}`],
+            ['الكمية المحجوزة', res.quantity],
+            ['الصلاحية', `${res.expiry_month}/${res.expiry_year}`],
+            ['المنشأة', res.facility_name],
+            ['حجزه', `${label('role', res.reserved_role)} · ${ago(res.reserved_at)}`],
+            ...(res.substitution_note ? [['سبب اعتماد البديل', res.substitution_note] as [string, string]] : []),
+          ]} />
+          <form className="stack" onSubmit={async (e) => {
+            e.preventDefault();
+            if (await run(`/requests/${id}/release`, { reason: why })) { setWhy(''); reload(); }
+          }}>
+            <Field label="سبب إلغاء الحجز (يُسجَّل)"><input required minLength={3} maxLength={500} value={why} onChange={(e) => setWhy(e.target.value)} /></Field>
+            <Button variant="danger" loading={busy} icon={<Undo2 size={16} />}>إلغاء الحجز وإعادة الكمية</Button>
+          </form>
+        </Card>
+      ) : !open ? (
+        <p className="muted">الحجز متاح فقط والطلب قيد المراجعة أو عند الصيدلية أو موافق عليه.</p>
+      ) : null}
+      <Card title={`أدوية مقترحة (${data.candidates.length})`} icon={<PackageSearch size={17} />}>
+        {!data.candidates.length ? <Empty text="لا يوجد دواء مطابق متاح في المخزون الآن" icon={<PackageSearch size={24} />} /> : (
+          <ul className="match-list">
+            {data.candidates.map((c) => {
+              const q = qty[c.donation_id] ?? c.suggested_quantity;
+              const blocked = !!res || !open || !data.can_reserve || !c.same_facility || c.match_kind !== 'exact';
+              return (
+                <li key={c.donation_id} className={'match ' + c.match_kind}>
+                  <div className="match-head">
+                    <b>{c.medicine_name} {c.strength ?? ''} — {c.dosage_form}</b>
+                    <Badge t={c.match_kind === 'exact' ? 'green' : 'amber'}>{c.match_kind === 'exact' ? 'مطابق' : 'بديل يحتاج صيدلي'}</Badge>
+                  </div>
+                  <small className="muted">{c.facility_name} · المتاح {c.free_quantity} · الصلاحية {c.expiry_month}/{c.expiry_year}{c.active_ingredient ? ' · ' + c.active_ingredient : ''}</small>
+                  <div className="chips">
+                    {c.reasons.map((r) => <span key={r} className="chip ok">{r}</span>)}
+                    {c.differences.map((r) => <span key={r} className="chip diff">{r}</span>)}
+                  </div>
+                  {!blocked && (
+                    <form className="match-foot" onSubmit={async (e) => {
+                      e.preventDefault();
+                      if (await run(`/requests/${id}/reserve`, { donation_id: c.donation_id, quantity: q })) reload();
+                    }}>
+                      <label className="muted" htmlFor={'q-' + c.donation_id}>الكمية</label>
+                      <input id={'q-' + c.donation_id} type="number" min={1} max={Math.min(c.free_quantity, data.request.quantity)} value={q}
+                        onChange={(e) => setQty({ ...qty, [c.donation_id]: Number(e.target.value) })} required />
+                      <Button variant="primary" loading={busy} icon={<PackageCheck size={16} />}>حجز</Button>
+                    </form>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </Card>
     </div>
   );
 }
