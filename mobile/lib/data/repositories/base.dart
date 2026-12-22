@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -29,20 +30,48 @@ mixin SupabaseGuards {
   /// A live query: runs [fetch] now and again whenever a row of [table]
   /// changes (Realtime, filtered by RLS on the server). [filter] narrows the
   /// change feed to one column value, e.g. `('user_id', uid)`.
+  ///
+  /// Network behaviour (slow connections, many users):
+  ///  * one fetch at a time: a change that arrives mid-fetch queues exactly one
+  ///    more fetch, so responses can never land out of order (stale data);
+  ///  * no duplicate fetch when the channel first connects right after the
+  ///    initial load; a later re-subscribe (after offline) still catches up;
+  ///  * tables watched without a filter (shared by every client, e.g. the
+  ///    catalog) wait a random extra delay, so one change does not make every
+  ///    phone refetch in the same instant.
   Stream<T> live<T>(String table, Future<T> Function() fetch, {(String, String)? filter}) {
     late final StreamController<T> controller;
     RealtimeChannel? channel;
     Timer? debounce;
     var closed = false;
+    var loading = false;
+    var again = false;
+    var subscribedOnce = false;
+    DateTime? firstLoadAt;
 
     Future<void> load() async {
-      try {
-        final v = await fetch();
-        if (!closed) controller.add(v);
-      } catch (e, st) {
-        if (!closed) controller.addError(AppFailure.from(e, st), st);
+      if (closed) return;
+      if (loading) {
+        again = true;
+        return;
       }
+      loading = true;
+      firstLoadAt ??= DateTime.now();
+      do {
+        again = false;
+        try {
+          final v = await fetch();
+          if (!closed) controller.add(v);
+        } catch (e, st) {
+          if (!closed) controller.addError(AppFailure.from(e, st), st);
+        }
+      } while (again && !closed);
+      loading = false;
     }
+
+    final debounceFor = filter == null
+        ? Duration(milliseconds: 400 + math.Random().nextInt(1600))
+        : const Duration(milliseconds: 250);
 
     controller = StreamController<T>(
       onListen: () {
@@ -57,12 +86,20 @@ mixin SupabaseGuards {
                   : PostgresChangeFilter(type: PostgresChangeFilterType.eq, column: filter.$1, value: filter.$2),
               callback: (_) {
                 debounce?.cancel();
-                debounce = Timer(const Duration(milliseconds: 250), load);
+                debounce = Timer(debounceFor, load);
               },
             )
           ..subscribe((status, _) {
-            // After a reconnect, catch up on anything missed while offline.
-            if (status == RealtimeSubscribeStatus.subscribed) load();
+            if (status != RealtimeSubscribeStatus.subscribed) return;
+            // First connect: the initial load already covers it, unless the
+            // join took long enough that a change may have slipped between.
+            // Any later subscribe is a reconnect: catch up on missed changes.
+            final first = !subscribedOnce;
+            subscribedOnce = true;
+            final started = firstLoadAt;
+            if (!first || started == null || DateTime.now().difference(started) > const Duration(seconds: 3)) {
+              load();
+            }
           });
       },
       onCancel: () async {

@@ -3,7 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>NSCameraUsageDescription</key>
-	<string>لمسح إيصال تسليم الدواء (QR) — To scan the medicine handover QR receipt.</string>
+	<string>لتصوير علبة الدواء أو الروشتة أو صورتك الشخصية، ولمسح إيصال التسليم (QR) — To photograph the medicine box, prescription or your profile picture, and to scan the handover QR receipt.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>لاختيار صورة علبة الدواء أو الروشتة أو صورتك الشخصية من معرض الصور — To choose a photo of the medicine box, prescription or your profile picture from your library.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>لعرض أقرب صيدلية أو جمعية لك — To show the nearest pharmacy or charity.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>

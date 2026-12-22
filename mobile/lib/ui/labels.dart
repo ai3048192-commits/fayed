@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/design/theme.dart';
 import '../core/errors/app_failure.dart';
+import '../core/errors/server_messages_en.dart';
 import '../domain/enums.dart';
 import '../domain/risk.dart';
 import '../l10n/app_localizations.dart';
@@ -122,9 +123,16 @@ String failureMessage(AppLocalizations l, Object error) {
     FailureKind.otpInvalid => l.errorOtpInvalid,
     FailureKind.phoneInUse => l.errorPhoneInUse,
     FailureKind.emailNotConfirmed => l.errorEmailNotConfirmed,
-    FailureKind.rejected => f.serverMessage ?? l.errorGeneric,
+    FailureKind.rejected => _serverText(l, f.serverMessage) ?? l.errorGeneric,
     FailureKind.notFound || FailureKind.generic => l.errorGeneric,
   };
+}
+
+/// The database writes its messages in Arabic; in the English UI show the
+/// English version when one is known (otherwise the Arabic text as is).
+String? _serverText(AppLocalizations l, String? ar) {
+  if (ar == null) return null;
+  return l.localeName.startsWith('en') ? (serverMessageEn(ar) ?? ar) : ar;
 }
 
 String formatDate(BuildContext context, DateTime? d) {

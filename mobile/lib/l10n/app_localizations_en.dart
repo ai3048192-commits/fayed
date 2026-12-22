@@ -2355,4 +2355,185 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get phoneLoginUseEmail => 'Use email and password';
+
+  @override
+  String get stockTitle => 'Stock & matching';
+
+  @override
+  String get stockNote =>
+      'Suggestions only. Any difference in name, strength or dosage form needs your decision as the pharmacist and a written reason, which is audited.';
+
+  @override
+  String get stockViewOnly =>
+      'View only: the facility pharmacist reserves stock.';
+
+  @override
+  String get stockReserved => 'Reserved for this request';
+
+  @override
+  String stockReservedQty(int count) {
+    return '$count boxes reserved';
+  }
+
+  @override
+  String get stockExact => 'Exact match';
+
+  @override
+  String get stockSubstitute => 'Substitute';
+
+  @override
+  String stockFree(int count) {
+    return 'Available: $count';
+  }
+
+  @override
+  String stockExpiry(String date) {
+    return 'Expires $date';
+  }
+
+  @override
+  String get stockReserve => 'Reserve';
+
+  @override
+  String get stockReserveQty => 'Quantity to reserve';
+
+  @override
+  String get stockSubstituteReason =>
+      'Reason for approving the substitute (audited)';
+
+  @override
+  String get stockSubstituteHint =>
+      'e.g. same active ingredient and strength, prescription reviewed';
+
+  @override
+  String get stockRelease => 'Release reservation';
+
+  @override
+  String get stockReleaseReason => 'Reason for releasing';
+
+  @override
+  String get stockNone =>
+      'No matching medicine in the facility stock right now';
+
+  @override
+  String get stockReservedDone => 'Quantity reserved for the request';
+
+  @override
+  String get stockReleasedDone => 'Reservation released; stock returned';
+
+  @override
+  String get homeActionNeedsInfo => 'Your request needs more information';
+
+  @override
+  String homeActionNeedsInfoBody(String medicine) {
+    return '$medicine: reply to the pharmacy so we can continue';
+  }
+
+  @override
+  String get homeActionReady => 'Your medicine is ready for pickup';
+
+  @override
+  String homeActionReadyBody(String medicine) {
+    return '$medicine: show your pickup receipt (QR) at the pharmacy';
+  }
+
+  @override
+  String get homeActionDropoff => 'Your donation was accepted: drop it off';
+
+  @override
+  String homeActionDropoffBody(String medicine) {
+    return '$medicine: hand it in at the pharmacy you chose';
+  }
+
+  @override
+  String get infoTransparency => 'Transparency: how we work';
+
+  @override
+  String get infoTransparencyFallback =>
+      'Every donation is reviewed by a licensed pharmacist who inspects the box before it is shown to beneficiaries. Matching is suggestions only; any substitute needs the pharmacist. Handover happens at the pharmacy only with a one-time QR receipt, and your medical data stays in private storage.';
+
+  @override
+  String get infoDonationPolicy => 'Medication donation policy';
+
+  @override
+  String get infoDonationPolicyFallback =>
+      'We accept intact, properly stored, non-restricted medicines with at least two months before expiry. Hand-in is at an approved pharmacy only, and donating is completely free.';
+
+  @override
+  String get invScreenTitle => 'Facility stock';
+
+  @override
+  String get invScreenSub => 'Free, reserved and expiring';
+
+  @override
+  String get invViewAvailable => 'Available';
+
+  @override
+  String get invViewIncoming => 'Incoming';
+
+  @override
+  String get invViewExpiring => 'Expiring';
+
+  @override
+  String get invViewAll => 'All';
+
+  @override
+  String get invFree => 'Free';
+
+  @override
+  String get invReserved => 'Reserved';
+
+  @override
+  String get invExpiringSoon => 'Expiring soon';
+
+  @override
+  String get invEmpty => 'No stock here';
+
+  @override
+  String get invEmptyBody => 'Medicines accepted at your facility appear here once received.';
+
+  @override
+  String get invHandedOver => 'Handed over';
+
+  @override
+  String get invExpired => 'Expired';
+
+  @override
+  String get staffReportTitle => 'Facility report';
+
+  @override
+  String get staffReportSub => 'Your facility’s activity over time';
+
+  @override
+  String get staffReportDays => 'days';
+
+  @override
+  String get staffReportDonations => 'Donations received';
+
+  @override
+  String get staffReportRequests => 'New requests';
+
+  @override
+  String get staffReportOpenNow => 'Open requests now';
+
+  @override
+  String get staffReportHandovers => 'Handovers';
+
+  @override
+  String get staffReportBoxes => 'Boxes handed over';
+
+  @override
+  String get staffReportAvgHours => 'Average hours to handover';
+
+  @override
+  String get staffReportSubstitutes => 'Substitutes approved';
+
+  @override
+  String get staffReportReleased => 'Reservations released';
+
+  @override
+  String get infoTeam => 'Our team';
+
+  @override
+  String get infoTeamFallback => 'Information about the Hayat Lighairak team is coming soon.';
 }

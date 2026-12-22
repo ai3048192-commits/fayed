@@ -22,6 +22,7 @@ import '../../ui/widgets/media.dart';
 import '../../ui/widgets/states.dart';
 import '../donations/donation_screens.dart' show donationProvider, facilityByIdProvider;
 import '../requests/request_screens.dart' show requestProvider, requestEventsProvider;
+import 'stock_panel.dart';
 
 final _contactProvider = StreamProvider.autoDispose.family<RequestContact?, String>(
   (ref, id) => ref.watch(requestRepoProvider).contact(id).handleError((_) {}),
@@ -158,6 +159,10 @@ class _ReviewRequestScreenState extends ConsumerState<ReviewRequestScreen> {
                 Wrap(spacing: Space.x3, runSpacing: Space.x3, children: [
                   for (var i = 0; i < r.prescriptionFiles; i++) SecureFileTile(path: RequestRepository.prescriptionPath(r, i)),
                 ]),
+              if (showStockPanel(user.role, r.status)) ...[
+                const SizedBox(height: Space.section),
+                StockPanel(request: r),
+              ],
               const SizedBox(height: Space.section),
               _NotesPanel(requestId: r.id),
               const SizedBox(height: Space.section),

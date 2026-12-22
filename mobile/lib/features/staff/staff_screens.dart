@@ -145,6 +145,26 @@ class StaffDashboardScreen extends ConsumerWidget {
                       ),
                     ],
                   ]),
+                  const SizedBox(height: Space.gap),
+                  Row(children: [
+                    Expanded(
+                      child: ActionTile(
+                        icon: AppIcons.package,
+                        title: l.invScreenTitle,
+                        subtitle: l.invScreenSub,
+                        onTap: () => context.push('/facility-stock'),
+                      ),
+                    ),
+                    const SizedBox(width: Space.gap),
+                    Expanded(
+                      child: ActionTile(
+                        icon: AppIcons.listChecks,
+                        title: l.staffReportTitle,
+                        subtitle: l.staffReportSub,
+                        onTap: () => context.push('/facility-report'),
+                      ),
+                    ),
+                  ]),
                 ],
                 const SizedBox(height: Space.section),
                 SectionHeader(title: l.navTasks, action: l.commonSeeAll, onAction: () => onOpenTab(1)),

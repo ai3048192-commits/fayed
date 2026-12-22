@@ -54,6 +54,9 @@ String pageFallbackTitle(AppLocalizations l, String slug) => switch (slug) {
       'privacy' => l.legalPrivacy,
       'security' => l.infoSecurity,
       'medical' => l.legalMedical,
+      'transparency' => l.infoTransparency,
+      'team' => l.infoTeam,
+      'donation_policy' => l.infoDonationPolicy,
       _ => l.legalTerms,
     };
 
@@ -62,6 +65,9 @@ String _pageFallbackBody(AppLocalizations l, String slug) => switch (slug) {
       'privacy' => l.legalPrivacyBody,
       'security' => l.infoSecurityBody,
       'medical' => l.legalMedicalBody,
+      'transparency' => l.infoTransparencyFallback,
+      'team' => l.infoTeamFallback,
+      'donation_policy' => l.infoDonationPolicyFallback,
       _ => l.legalTermsBody,
     };
 
@@ -87,11 +93,14 @@ class InfoHubScreen extends ConsumerWidget {
             padding: EdgeInsets.zero,
             child: Column(children: [
               InfoRowTile(icon: AppIcons.users, label: l.infoAboutUs, onTap: () => context.push('/page/about_us')),
+              InfoRowTile(icon: AppIcons.heartHandshake, label: l.infoTeam, onTap: () => context.push('/page/team')),
               InfoRowTile(icon: AppIcons.info, label: l.aboutTitle, onTap: () => context.push('/about')),
               InfoRowTile(icon: AppIcons.book, label: l.infoGuide, onTap: () => context.push('/guide')),
               InfoRowTile(icon: AppIcons.help, label: l.infoFaq, onTap: () => context.push('/faq')),
               InfoRowTile(icon: AppIcons.mapPin, label: l.infoLocations, onTap: () => context.push('/locations')),
               InfoRowTile(icon: AppIcons.shieldCheck, label: l.infoPrivacySecurity, onTap: () => context.push('/privacy')),
+              InfoRowTile(icon: AppIcons.listChecks, label: l.infoTransparency, onTap: () => context.push('/page/transparency')),
+              InfoRowTile(icon: AppIcons.packageCheck, label: l.infoDonationPolicy, onTap: () => context.push('/page/donation_policy')),
             ]),
           ),
           const SizedBox(height: Space.section),
@@ -196,6 +205,7 @@ class AboutAppScreen extends ConsumerWidget {
               InfoRowTile(icon: AppIcons.file, label: l.legalTerms, onTap: () => context.push('/legal/terms')),
               InfoRowTile(icon: AppIcons.lock, label: l.infoPrivacySecurity, onTap: () => context.push('/privacy')),
               InfoRowTile(icon: AppIcons.doctor, label: l.legalMedical, onTap: () => context.push('/legal/medical')),
+              InfoRowTile(icon: AppIcons.packageCheck, label: l.infoDonationPolicy, onTap: () => context.push('/legal/donation_policy')),
             ]),
           ),
           const SizedBox(height: Space.x4),

@@ -92,7 +92,9 @@ class FilePickerGrid extends StatelessWidget {
                 borderRadius: Radii.inputR,
                 child: files[i].contentType == 'application/pdf'
                     ? Container(width: 96, height: 96, color: c.surfaceMuted, child: Icon(AppIcons.file, color: c.primary))
-                    : Image.memory(files[i].bytes, width: 96, height: 96, fit: BoxFit.cover, gaplessPlayback: true),
+                    : Image.memory(files[i].bytes, width: 96, height: 96, fit: BoxFit.cover, gaplessPlayback: true,
+                        // Decode at thumbnail size, not the full photo (memory on low-end phones).
+                        cacheWidth: (2 * 96 * MediaQuery.devicePixelRatioOf(context)).round()),
               ),
               PositionedDirectional(
                 top: -10,
@@ -168,7 +170,9 @@ class SecureFileTile extends ConsumerWidget {
                   child: InteractiveViewer(child: Image.memory(f.bytes)),
                 ),
               ),
-              child: box(Image.memory(f.bytes, fit: BoxFit.cover)),
+              child: box(Image.memory(f.bytes, fit: BoxFit.cover,
+                  // A 2000 px photo decoded at full size is ~16 MB; 2× the tile width keeps landscape shots sharp under BoxFit.cover (~1 MB).
+                  cacheWidth: (2 * size * MediaQuery.devicePixelRatioOf(context)).round())),
             ),
     );
   }

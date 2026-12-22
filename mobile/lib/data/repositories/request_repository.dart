@@ -5,6 +5,7 @@ import '../../domain/enums.dart';
 import '../../domain/risk.dart';
 import '../../domain/validators.dart';
 import '../models.dart';
+import '../stock_models.dart';
 import 'base.dart';
 import 'storage_repository.dart';
 
@@ -210,6 +211,43 @@ class RequestRepository with SupabaseGuards {
         'p_facility_id': null,
         'p_reason': _opt(reason ?? '') ?? 'إسناد طبيب للمراجعة الطبية',
       });
+
+  /// Staff: stock that may serve this request, with reasons and differences.
+  Future<StockMatch> matchStock(String requestId) => guard(() async {
+        final r = await rpc('staff_match_candidates', {'p_request': requestId, 'p_limit': 20});
+        return StockMatch.fromJson(Map<String, dynamic>.from(r as Map));
+      });
+
+  /// Pharmacist / charity staff: the facility's stock box by box
+  /// (view: available | incoming | expiring | all). Needs migration 20261222400000.
+  Future<Map<String, dynamic>> facilityInventory({String view = 'available'}) => guard(() async {
+        final r = await rpc('staff_inventory', {'p_facility': null, 'p_view': view});
+        return Map<String, dynamic>.from(r as Map);
+      });
+
+  /// Pharmacist / charity staff: the facility's activity over [days] days.
+  Future<Map<String, dynamic>> facilityReport({int days = 30}) => guard(() async {
+        final r = await rpc('staff_facility_report', {'p_facility': null, 'p_days': days});
+        return Map<String, dynamic>.from(r as Map);
+      });
+
+  /// Pharmacist / admin: reserve boxes atomically. A substitute (not the same
+  /// medicine, strength and form) needs the pharmacist's written reason.
+  Future<void> reserveStock({
+    required String requestId,
+    required String donationId,
+    required int quantity,
+    String? substitutionNote,
+  }) =>
+      rpc('staff_reserve_stock', {
+        'p_request': requestId,
+        'p_donation': donationId,
+        'p_quantity': quantity,
+        'p_substitution_note': _opt(substitutionNote ?? ''),
+      });
+
+  Future<void> releaseStock({required String requestId, required String reason}) =>
+      rpc('staff_release_reservation', {'p_request': requestId, 'p_reason': Validators.clean(reason)});
 
   /// Advisory risk signals for reviewers. Duplicate prescriptions across ALL
   /// facilities are detected by the server at submission (risk_flags); the

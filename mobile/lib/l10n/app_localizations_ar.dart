@@ -1276,7 +1276,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get supportFaq4Q => 'هل الخدمة مجانية؟';
 
   @override
-  String get supportFaq4A => 'نعم، حياة لغيرك مبادرة خيرية ولا يُسمح بأي مقابل مادي.';
+  String get supportFaq4A =>
+      'نعم، حياة لغيرك مبادرة خيرية ولا يُسمح بأي مقابل مادي.';
 
   @override
   String get supportReport => 'الإبلاغ عن مشكلة';
@@ -2322,4 +2323,182 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get phoneLoginUseEmail => 'الدخول بالبريد وكلمة المرور';
+
+  @override
+  String get stockTitle => 'المخزون والمطابقة';
+
+  @override
+  String get stockNote =>
+      'اقتراحات فقط. أي اختلاف في الاسم أو التركيز أو الشكل الدوائي يحتاج قرارك كصيدلي وسببًا مكتوبًا، ويتسجّل في سجل العمليات.';
+
+  @override
+  String get stockViewOnly => 'للعرض فقط: حجز المخزون يقوم به صيدلي المنشأة.';
+
+  @override
+  String get stockReserved => 'محجوز لهذا الطلب';
+
+  @override
+  String stockReservedQty(int count) {
+    return '$count علبة محجوزة';
+  }
+
+  @override
+  String get stockExact => 'مطابق';
+
+  @override
+  String get stockSubstitute => 'بديل';
+
+  @override
+  String stockFree(int count) {
+    return 'المتاح: $count';
+  }
+
+  @override
+  String stockExpiry(String date) {
+    return 'الصلاحية $date';
+  }
+
+  @override
+  String get stockReserve => 'حجز';
+
+  @override
+  String get stockReserveQty => 'الكمية المراد حجزها';
+
+  @override
+  String get stockSubstituteReason => 'سبب اعتماد البديل (يُسجَّل)';
+
+  @override
+  String get stockSubstituteHint =>
+      'مثال: نفس المادة الفعالة والتركيز، وتمت مراجعة الروشتة';
+
+  @override
+  String get stockRelease => 'إلغاء الحجز';
+
+  @override
+  String get stockReleaseReason => 'سبب إلغاء الحجز';
+
+  @override
+  String get stockNone => 'لا يوجد دواء مطابق متاح في مخزون المنشأة الآن';
+
+  @override
+  String get stockReservedDone => 'تم حجز الكمية للطلب';
+
+  @override
+  String get stockReleasedDone => 'تم إلغاء الحجز ورجعت الكمية للمخزون';
+
+  @override
+  String get homeActionNeedsInfo => 'طلبك محتاج معلومات إضافية';
+
+  @override
+  String homeActionNeedsInfoBody(String medicine) {
+    return '$medicine: رُد على الصيدلية علشان نكمّل';
+  }
+
+  @override
+  String get homeActionReady => 'دواك جاهز للاستلام';
+
+  @override
+  String homeActionReadyBody(String medicine) {
+    return '$medicine: اعرض إيصال الاستلام (QR) في الصيدلية';
+  }
+
+  @override
+  String get homeActionDropoff => 'تبرعك اتقبل، سلّمه للصيدلية';
+
+  @override
+  String homeActionDropoffBody(String medicine) {
+    return '$medicine: سلّمه في الصيدلية اللي اخترتها';
+  }
+
+  @override
+  String get infoTransparency => 'الشفافية: كيف نعمل';
+
+  @override
+  String get infoTransparencyFallback =>
+      'كل تبرع يراجعه صيدلي مرخّص ويفحص العبوة بنفسه قبل أن يظهر للمستفيدين. المطابقة اقتراحات فقط، وأي بديل يحتاج قرار الصيدلي. التسليم داخل الصيدلية فقط بإيصال QR يُستخدم مرة واحدة، وبياناتك الطبية محفوظة في تخزين خاص.';
+
+  @override
+  String get infoDonationPolicy => 'سياسة التبرع بالأدوية';
+
+  @override
+  String get infoDonationPolicyFallback =>
+      'نقبل الأدوية السليمة التي لا تقل صلاحيتها عن شهرين، في عبوة سليمة ومحفوظة جيدًا، وغير المقيدة. التسليم لصيدلية معتمدة فقط، والتبرع مجاني بالكامل.';
+
+  @override
+  String get invScreenTitle => 'مخزون المنشأة';
+
+  @override
+  String get invScreenSub => 'المتاح والمحجوز وقريب الانتهاء';
+
+  @override
+  String get invViewAvailable => 'المتاح';
+
+  @override
+  String get invViewIncoming => 'قيد الاستلام';
+
+  @override
+  String get invViewExpiring => 'قريب الانتهاء';
+
+  @override
+  String get invViewAll => 'الكل';
+
+  @override
+  String get invFree => 'متاح';
+
+  @override
+  String get invReserved => 'محجوز';
+
+  @override
+  String get invExpiringSoon => 'قريب الانتهاء';
+
+  @override
+  String get invEmpty => 'لا يوجد مخزون هنا';
+
+  @override
+  String get invEmptyBody => 'الأدوية المقبولة في منشأتك تظهر هنا بعد استلامها.';
+
+  @override
+  String get invHandedOver => 'سُلّم';
+
+  @override
+  String get invExpired => 'منتهي الصلاحية';
+
+  @override
+  String get staffReportTitle => 'تقرير المنشأة';
+
+  @override
+  String get staffReportSub => 'نشاط منشأتك خلال فترة';
+
+  @override
+  String get staffReportDays => 'يوم';
+
+  @override
+  String get staffReportDonations => 'تبرعات مستلمة';
+
+  @override
+  String get staffReportRequests => 'طلبات جديدة';
+
+  @override
+  String get staffReportOpenNow => 'طلبات مفتوحة الآن';
+
+  @override
+  String get staffReportHandovers => 'تسليمات';
+
+  @override
+  String get staffReportBoxes => 'علب سُلّمت';
+
+  @override
+  String get staffReportAvgHours => 'متوسط ساعات التسليم';
+
+  @override
+  String get staffReportSubstitutes => 'بدائل معتمدة';
+
+  @override
+  String get staffReportReleased => 'حجوزات أُلغيت';
+
+  @override
+  String get infoTeam => 'فريقنا';
+
+  @override
+  String get infoTeamFallback => 'تُضاف معلومات فريق «حياة لغيرك» قريبًا.';
 }

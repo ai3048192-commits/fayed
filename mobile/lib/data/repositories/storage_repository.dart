@@ -50,8 +50,28 @@ class UploadFile {
 }
 
 class StorageRepository {
-  StorageRepository(this._storage);
+  StorageRepository(this._storage, {this.onPrivateRead});
   final SupabaseStorageClient _storage;
+
+  /// Called after someone other than the owner opened a medical/identity
+  /// file, with (kind, refId): the server records it in the audit log
+  /// (log_document_access). Best effort: never blocks or fails the view.
+  final Future<void> Function(String kind, String refId)? onPrivateRead;
+  final _logged = <String>{};
+
+  void _audit(String bucket, String name) {
+    final cb = onPrivateRead;
+    if (cb == null) return;
+    final parts = name.split('/'); // <owner>/<ref>/<i>  or  <owner>/<i>
+    final (kind, ref) = switch (bucket) {
+      'prescriptions' when parts.length == 3 => ('prescription', parts[1]),
+      'donation-photos' when parts.length == 3 => ('donation_photo', parts[1]),
+      'licenses' when parts.length == 2 => ('license', parts[0]),
+      _ => ('', ''),
+    };
+    if (kind.isEmpty || !_logged.add('$kind:$ref')) return;
+    cb(kind, ref).catchError((Object _) {});
+  }
 
   /// Splits `bucket/rest/of/path` into the bucket id and the object path.
   static (String, String) _split(String path) {
@@ -88,6 +108,7 @@ class StorageRepository {
     try {
       final (bucket, name) = _split(path);
       final data = await _storage.from(bucket).download(name);
+      _audit(bucket, name);
       return StoredFile(bytes: data, contentType: UploadFile.sniff(data) ?? '');
     } catch (e, st) {
       throw AppFailure.from(e, st);

@@ -174,7 +174,7 @@
   "homePerkFree": "مجاني تمامًا",
   "homePerkVerified": "مراجعة صيدلي",
   "homePerkSafe": "آمن وموثوق",
-  "homeAvailable":"أدوية معتمدة ومتاحة",
+  "homeAvailable": "أدوية معتمدة ومتاحة",
   "homeFacilities": "جهات مشاركة",
   "homeLatestUpdates": "آخر التحديثات",
   "homeHowItWorks": "كيف يعمل حياة لغيرك؟",
@@ -956,5 +956,101 @@
   "phoneLoginSubtitle": "هنبعتلك كود في رسالة SMS. من غير باسورد.",
   "phoneLoginChangeNumber": "تغيير الرقم",
   "phoneLoginNote": "لو الرقم جديد هنعمل لك حساب جديد بيه. لو عندك حساب بالبريد ووثّقت الرقم ده عليه، هتدخل على نفس الحساب.",
-  "phoneLoginUseEmail": "الدخول بالبريد وكلمة المرور"
+  "phoneLoginUseEmail": "الدخول بالبريد وكلمة المرور",
+  "stockTitle": "المخزون والمطابقة",
+  "stockNote": "اقتراحات فقط. أي اختلاف في الاسم أو التركيز أو الشكل الدوائي يحتاج قرارك كصيدلي وسببًا مكتوبًا، ويتسجّل في سجل العمليات.",
+  "stockViewOnly": "للعرض فقط: حجز المخزون يقوم به صيدلي المنشأة.",
+  "stockReserved": "محجوز لهذا الطلب",
+  "stockReservedQty": "{count} علبة محجوزة",
+  "@stockReservedQty": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockExact": "مطابق",
+  "stockSubstitute": "بديل",
+  "stockFree": "المتاح: {count}",
+  "@stockFree": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockExpiry": "الصلاحية {date}",
+  "@stockExpiry": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "stockReserve": "حجز",
+  "stockReserveQty": "الكمية المراد حجزها",
+  "stockSubstituteReason": "سبب اعتماد البديل (يُسجَّل)",
+  "stockSubstituteHint": "مثال: نفس المادة الفعالة والتركيز، وتمت مراجعة الروشتة",
+  "stockRelease": "إلغاء الحجز",
+  "stockReleaseReason": "سبب إلغاء الحجز",
+  "stockNone": "لا يوجد دواء مطابق متاح في مخزون المنشأة الآن",
+  "stockReservedDone": "تم حجز الكمية للطلب",
+  "stockReleasedDone": "تم إلغاء الحجز ورجعت الكمية للمخزون",
+  "homeActionNeedsInfo": "طلبك محتاج معلومات إضافية",
+  "homeActionNeedsInfoBody": "{medicine}: رُد على الصيدلية علشان نكمّل",
+  "@homeActionNeedsInfoBody": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
+  "homeActionReady": "دواك جاهز للاستلام",
+  "homeActionReadyBody": "{medicine}: اعرض إيصال الاستلام (QR) في الصيدلية",
+  "@homeActionReadyBody": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
+  "homeActionDropoff": "تبرعك اتقبل، سلّمه للصيدلية",
+  "homeActionDropoffBody": "{medicine}: سلّمه في الصيدلية اللي اخترتها",
+  "@homeActionDropoffBody": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
+  "infoTransparency": "الشفافية: كيف نعمل",
+  "infoTransparencyFallback": "كل تبرع يراجعه صيدلي مرخّص ويفحص العبوة بنفسه قبل أن يظهر للمستفيدين. المطابقة اقتراحات فقط، وأي بديل يحتاج قرار الصيدلي. التسليم داخل الصيدلية فقط بإيصال QR يُستخدم مرة واحدة، وبياناتك الطبية محفوظة في تخزين خاص.",
+  "infoDonationPolicy": "سياسة التبرع بالأدوية",
+  "infoDonationPolicyFallback": "نقبل الأدوية السليمة التي لا تقل صلاحيتها عن شهرين، في عبوة سليمة ومحفوظة جيدًا، وغير المقيدة. التسليم لصيدلية معتمدة فقط، والتبرع مجاني بالكامل.",
+  "invScreenTitle": "مخزون المنشأة",
+  "invScreenSub": "المتاح والمحجوز وقريب الانتهاء",
+  "invViewAvailable": "المتاح",
+  "invViewIncoming": "قيد الاستلام",
+  "invViewExpiring": "قريب الانتهاء",
+  "invViewAll": "الكل",
+  "invFree": "متاح",
+  "invReserved": "محجوز",
+  "invExpiringSoon": "قريب الانتهاء",
+  "invEmpty": "لا يوجد مخزون هنا",
+  "invEmptyBody": "الأدوية المقبولة في منشأتك تظهر هنا بعد استلامها.",
+  "invHandedOver": "سُلّم",
+  "invExpired": "منتهي الصلاحية",
+  "staffReportTitle": "تقرير المنشأة",
+  "staffReportSub": "نشاط منشأتك خلال فترة",
+  "staffReportDays": "يوم",
+  "staffReportDonations": "تبرعات مستلمة",
+  "staffReportRequests": "طلبات جديدة",
+  "staffReportOpenNow": "طلبات مفتوحة الآن",
+  "staffReportHandovers": "تسليمات",
+  "staffReportBoxes": "علب سُلّمت",
+  "staffReportAvgHours": "متوسط ساعات التسليم",
+  "staffReportSubstitutes": "بدائل معتمدة",
+  "staffReportReleased": "حجوزات أُلغيت",
+  "infoTeam": "فريقنا",
+  "infoTeamFallback": "تُضاف معلومات فريق «حياة لغيرك» قريبًا."
 }

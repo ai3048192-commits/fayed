@@ -133,6 +133,9 @@ class HomeScreen extends ConsumerWidget {
           onRefresh: () async {
             ref.invalidate(_homeCatalogProvider);
             ref.invalidate(_homeFacilitiesProvider);
+            ref.invalidate(_homeRequestsProvider);
+            ref.invalidate(_homeDonationsProvider);
+            ref.invalidate(runningCampaignsProvider(user.governorate));
           },
           child: ListView(
             padding: const EdgeInsets.only(bottom: Space.x8),
@@ -146,6 +149,8 @@ class HomeScreen extends ConsumerWidget {
                 padding: const EdgeInsets.fromLTRB(Space.screen, Space.x4, Space.screen, 0),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   SearchField(hint: l.homeSearchHint, readOnly: true, onTap: search),
+                  // Only when something waits on the user; otherwise nothing.
+                  _ActionNeeded(isDonor: isDonor),
                   const SizedBox(height: Space.x5),
                   _BannerCarousel(banners: banners),
                   const SizedBox(height: Space.section),
@@ -438,7 +443,7 @@ class _PromoBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final dark =Theme.of(context).brightness == Brightness.dark;
+    final dark = Theme.of(context).brightness == Brightness.dark;
     final bgTop = dark ? c.surfaceMuted : c.accentSoft;
     final bgBottom = dark ? c.surface : c.primarySoft;
 
@@ -690,6 +695,66 @@ class _ServiceTile extends StatelessWidget {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------- action needed
+
+/// The single most urgent thing waiting on the user: a request that needs
+/// more information, a medicine ready for pickup (QR receipt), or an accepted
+/// donation to drop off. Hidden when there is nothing to do.
+class _ActionNeeded extends ConsumerWidget {
+  const _ActionNeeded({required this.isDonor});
+  final bool isDonor;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    (String, String, String, Tone, IconData)? action;
+    if (isDonor) {
+      final d = (ref.watch(_homeDonationsProvider).value ?? const <Donation>[])
+          .where((d) => d.status == DonationStatus.accepted)
+          .firstOrNull;
+      if (d != null) {
+        action = (l.homeActionDropoff, l.homeActionDropoffBody(d.medicineName), '/donations/${d.id}', Tone.primary, AppIcons.packageCheck);
+      }
+    } else {
+      final list = ref.watch(_homeRequestsProvider).value ?? const <MedRequest>[];
+      final info = list.where((r) => r.status == RequestStatus.needsInfo).firstOrNull;
+      final ready = list.where((r) => r.status == RequestStatus.approved).firstOrNull;
+      if (info != null) {
+        action = (l.homeActionNeedsInfo, l.homeActionNeedsInfoBody(info.medicineName), '/requests/${info.id}', Tone.warning, AppIcons.alert);
+      } else if (ready != null) {
+        action = (l.homeActionReady, l.homeActionReadyBody(ready.medicineName), '/requests/${ready.id}', Tone.success, AppIcons.qr);
+      }
+    }
+    if (action == null) return const SizedBox.shrink();
+    final (title, body, route, tone, icon) = action;
+    final t = toneColors(context, tone);
+    return Padding(
+      padding: const EdgeInsets.only(top: Space.x4),
+      child: Semantics(
+        button: true,
+        label: '$title. $body',
+        excludeSemantics: true,
+        child: AppCard(
+          onTap: () => context.push(route),
+          color: t.bg,
+          child: Row(children: [
+            IconTile(icon: icon, tone: tone, size: 40),
+            const SizedBox(width: Space.x3),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(title, style: context.text.titleSmall?.copyWith(color: t.fg)),
+                const SizedBox(height: 2),
+                Text(body, style: context.text.bodySmall, maxLines: 2, overflow: TextOverflow.ellipsis),
+              ]),
+            ),
+            Icon(Directionality.of(context) == TextDirection.rtl ? Icons.chevron_left : Icons.chevron_right, color: t.fg),
           ]),
         ),
       ),

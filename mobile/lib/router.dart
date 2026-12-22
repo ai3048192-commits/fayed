@@ -28,6 +28,7 @@ import 'features/onboarding/onboarding_screen.dart';
 import 'features/requests/request_screens.dart';
 import 'features/shell/role_shell.dart';
 import 'features/splash/splash_screen.dart';
+import 'features/staff/facility_tools_screens.dart';
 import 'features/staff/review_screens.dart';
 import 'state/providers.dart';
 import 'ui/app_config_gate.dart';
@@ -95,6 +96,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         if (top == '/admin' && profile.role != UserRole.admin) return '/home';
         if (top == '/review' && !(profile.role.isStaff || profile.role == UserRole.admin)) return '/home';
         if (top == '/handover' && profile.role != UserRole.pharmacist) return '/home';
+        if ((top == '/facility-stock' || top == '/facility-report') &&
+            !const {UserRole.pharmacist, UserRole.charity}.contains(profile.role)) {
+          return '/home';
+        }
         if (top == '/expiring' &&
             !const {UserRole.pharmacist, UserRole.charity, UserRole.admin}.contains(profile.role)) {
           return '/home';
@@ -138,6 +143,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(path: '/handover/scan', builder: (_, _) => const HandoverScanScreen()),
       GoRoute(path: '/expiring', builder: (_, _) => const ExpiringStockScreen()),
+      GoRoute(path: '/facility-stock', builder: (_, _) => const StaffInventoryScreen()),
+      GoRoute(path: '/facility-report', builder: (_, _) => const StaffReportScreen()),
       GoRoute(path: '/search', builder: (_, _) => const SearchScreen(standalone: true)),
       GoRoute(path: '/catalog/:id', builder: (_, s) => CatalogDetailScreen(id: s.pathParameters['id']!)),
       GoRoute(

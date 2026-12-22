@@ -22,7 +22,18 @@ final supabaseProvider = Provider<SupabaseClient>((_) => Supabase.instance.clien
 
 // -------------------------------------------------------------- repositories
 final authRepoProvider = Provider((ref) => AuthRepository(ref.watch(supabaseProvider).auth));
-final storageRepoProvider = Provider((ref) => StorageRepository(ref.watch(supabaseProvider).storage));
+final storageRepoProvider = Provider((ref) {
+  final db = ref.watch(supabaseProvider);
+  return StorageRepository(
+    db.storage,
+    // The server skips the owner's own files and de-duplicates for 10 min.
+    onPrivateRead: (kind, refId) async {
+      final uid = db.auth.currentUser?.id;
+      if (uid == null) return;
+      await db.rpc('log_document_access', params: {'p_kind': kind, 'p_ref': refId});
+    },
+  );
+});
 final userRepoProvider = Provider((ref) => UserRepository(ref.watch(supabaseProvider)));
 final facilityRepoProvider = Provider((ref) => FacilityRepository(ref.watch(supabaseProvider)));
 final settingsRepoProvider = Provider((ref) => SettingsRepository(ref.watch(supabaseProvider)));
@@ -223,6 +234,18 @@ String? notificationPrefKey(String type) {
   return null;
 }
 
+/// Whether a notification's body may appear on the lock screen / status bar.
+/// Bodies of request, donation and availability notifications name medicines
+/// or carry a medical reason, so the system alert shows only the title and the
+/// details stay inside the app. Keep in sync with send-push/index.ts.
+bool notificationBodyIsPrivate(String type, String? refType) =>
+    refType == 'request' ||
+    refType == 'donation' ||
+    type.startsWith('request_') ||
+    type.startsWith('donation_') ||
+    type.startsWith('availability') ||
+    type == 'risk_flag';
+
 /// Watches the signed-in user's notifications and shows each new unread one
 /// in the status bar, with sound unless the user turned it off. The first
 /// load only records what is already there, so old items never ring.
@@ -254,7 +277,7 @@ final notificationAlertsProvider = Provider<void>((ref) {
       LocalAlerts.instance.show(
         id: n.id,
         title: n.title,
-        body: n.body,
+        body: notificationBodyIsPrivate(n.type, n.refType) ? '' : n.body,
         route: notificationRoute(n, staff) ?? '/notifications',
         sound: sound,
       );

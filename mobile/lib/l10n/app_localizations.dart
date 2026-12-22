@@ -4399,6 +4399,330 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الدخول بالبريد وكلمة المرور'**
   String get phoneLoginUseEmail;
+
+  /// No description provided for @stockTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المخزون والمطابقة'**
+  String get stockTitle;
+
+  /// No description provided for @stockNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقتراحات فقط. أي اختلاف في الاسم أو التركيز أو الشكل الدوائي يحتاج قرارك كصيدلي وسببًا مكتوبًا، ويتسجّل في سجل العمليات.'**
+  String get stockNote;
+
+  /// No description provided for @stockViewOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'للعرض فقط: حجز المخزون يقوم به صيدلي المنشأة.'**
+  String get stockViewOnly;
+
+  /// No description provided for @stockReserved.
+  ///
+  /// In ar, this message translates to:
+  /// **'محجوز لهذا الطلب'**
+  String get stockReserved;
+
+  /// No description provided for @stockReservedQty.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} علبة محجوزة'**
+  String stockReservedQty(int count);
+
+  /// No description provided for @stockExact.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطابق'**
+  String get stockExact;
+
+  /// No description provided for @stockSubstitute.
+  ///
+  /// In ar, this message translates to:
+  /// **'بديل'**
+  String get stockSubstitute;
+
+  /// No description provided for @stockFree.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتاح: {count}'**
+  String stockFree(int count);
+
+  /// No description provided for @stockExpiry.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلاحية {date}'**
+  String stockExpiry(String date);
+
+  /// No description provided for @stockReserve.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجز'**
+  String get stockReserve;
+
+  /// No description provided for @stockReserveQty.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكمية المراد حجزها'**
+  String get stockReserveQty;
+
+  /// No description provided for @stockSubstituteReason.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب اعتماد البديل (يُسجَّل)'**
+  String get stockSubstituteReason;
+
+  /// No description provided for @stockSubstituteHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: نفس المادة الفعالة والتركيز، وتمت مراجعة الروشتة'**
+  String get stockSubstituteHint;
+
+  /// No description provided for @stockRelease.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الحجز'**
+  String get stockRelease;
+
+  /// No description provided for @stockReleaseReason.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب إلغاء الحجز'**
+  String get stockReleaseReason;
+
+  /// No description provided for @stockNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد دواء مطابق متاح في مخزون المنشأة الآن'**
+  String get stockNone;
+
+  /// No description provided for @stockReservedDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حجز الكمية للطلب'**
+  String get stockReservedDone;
+
+  /// No description provided for @stockReleasedDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إلغاء الحجز ورجعت الكمية للمخزون'**
+  String get stockReleasedDone;
+
+  /// No description provided for @homeActionNeedsInfo.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبك محتاج معلومات إضافية'**
+  String get homeActionNeedsInfo;
+
+  /// No description provided for @homeActionNeedsInfoBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{medicine}: رُد على الصيدلية علشان نكمّل'**
+  String homeActionNeedsInfoBody(String medicine);
+
+  /// No description provided for @homeActionReady.
+  ///
+  /// In ar, this message translates to:
+  /// **'دواك جاهز للاستلام'**
+  String get homeActionReady;
+
+  /// No description provided for @homeActionReadyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{medicine}: اعرض إيصال الاستلام (QR) في الصيدلية'**
+  String homeActionReadyBody(String medicine);
+
+  /// No description provided for @homeActionDropoff.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبرعك اتقبل، سلّمه للصيدلية'**
+  String get homeActionDropoff;
+
+  /// No description provided for @homeActionDropoffBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{medicine}: سلّمه في الصيدلية اللي اخترتها'**
+  String homeActionDropoffBody(String medicine);
+
+  /// No description provided for @infoTransparency.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشفافية: كيف نعمل'**
+  String get infoTransparency;
+
+  /// No description provided for @infoTransparencyFallback.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل تبرع يراجعه صيدلي مرخّص ويفحص العبوة بنفسه قبل أن يظهر للمستفيدين. المطابقة اقتراحات فقط، وأي بديل يحتاج قرار الصيدلي. التسليم داخل الصيدلية فقط بإيصال QR يُستخدم مرة واحدة، وبياناتك الطبية محفوظة في تخزين خاص.'**
+  String get infoTransparencyFallback;
+
+  /// No description provided for @infoDonationPolicy.
+  ///
+  /// In ar, this message translates to:
+  /// **'سياسة التبرع بالأدوية'**
+  String get infoDonationPolicy;
+
+  /// No description provided for @infoDonationPolicyFallback.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقبل الأدوية السليمة التي لا تقل صلاحيتها عن شهرين، في عبوة سليمة ومحفوظة جيدًا، وغير المقيدة. التسليم لصيدلية معتمدة فقط، والتبرع مجاني بالكامل.'**
+  String get infoDonationPolicyFallback;
+
+  /// No description provided for @invScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Facility stock'**
+  String get invScreenTitle;
+
+  /// No description provided for @invScreenSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Free, reserved and expiring'**
+  String get invScreenSub;
+
+  /// No description provided for @invViewAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get invViewAvailable;
+
+  /// No description provided for @invViewIncoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming'**
+  String get invViewIncoming;
+
+  /// No description provided for @invViewExpiring.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiring'**
+  String get invViewExpiring;
+
+  /// No description provided for @invViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get invViewAll;
+
+  /// No description provided for @invFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get invFree;
+
+  /// No description provided for @invReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved'**
+  String get invReserved;
+
+  /// No description provided for @invExpiringSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiring soon'**
+  String get invExpiringSoon;
+
+  /// No description provided for @invEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No stock here'**
+  String get invEmpty;
+
+  /// No description provided for @invEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines accepted at your facility appear here once received.'**
+  String get invEmptyBody;
+
+  /// No description provided for @invHandedOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Handed over'**
+  String get invHandedOver;
+
+  /// No description provided for @invExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get invExpired;
+
+  /// No description provided for @staffReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Facility report'**
+  String get staffReportTitle;
+
+  /// No description provided for @staffReportSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your facility’s activity over time'**
+  String get staffReportSub;
+
+  /// No description provided for @staffReportDays.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get staffReportDays;
+
+  /// No description provided for @staffReportDonations.
+  ///
+  /// In en, this message translates to:
+  /// **'Donations received'**
+  String get staffReportDonations;
+
+  /// No description provided for @staffReportRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'New requests'**
+  String get staffReportRequests;
+
+  /// No description provided for @staffReportOpenNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Open requests now'**
+  String get staffReportOpenNow;
+
+  /// No description provided for @staffReportHandovers.
+  ///
+  /// In en, this message translates to:
+  /// **'Handovers'**
+  String get staffReportHandovers;
+
+  /// No description provided for @staffReportBoxes.
+  ///
+  /// In en, this message translates to:
+  /// **'Boxes handed over'**
+  String get staffReportBoxes;
+
+  /// No description provided for @staffReportAvgHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Average hours to handover'**
+  String get staffReportAvgHours;
+
+  /// No description provided for @staffReportSubstitutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Substitutes approved'**
+  String get staffReportSubstitutes;
+
+  /// No description provided for @staffReportReleased.
+  ///
+  /// In en, this message translates to:
+  /// **'Reservations released'**
+  String get staffReportReleased;
+
+  /// No description provided for @infoTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Our team'**
+  String get infoTeam;
+
+  /// No description provided for @infoTeamFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Information about the Hayat Lighairak team is coming soon.'**
+  String get infoTeamFallback;
 }
 
 class _AppLocalizationsDelegate
