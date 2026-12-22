@@ -1,0 +1,960 @@
+{
+  "@@locale": "ar",
+  "appName": "حياة لغيرك",
+  "appFullName": "حياة لغيرك | Life for Others",
+  "tagline": "الخير اللي عندك.. حياة لغيرك.",
+  "commonContinue": "متابعة",
+  "commonNext": "التالي",
+  "commonBack": "رجوع",
+  "commonSkip": "تخطي",
+  "commonCancel": "إلغاء",
+  "commonConfirm": "تأكيد",
+  "commonSave": "حفظ",
+  "commonSubmit": "إرسال",
+  "commonRetry": "إعادة المحاولة",
+  "commonClose": "إغلاق",
+  "commonSeeAll": "عرض الكل",
+  "commonOptional": "اختياري",
+  "commonRequiredField": "هذا الحقل مطلوب",
+  "commonLoading": "جارٍ التحميل…",
+  "commonYes": "نعم",
+  "commonNo": "لا",
+  "commonShowPassword": "إظهار كلمة المرور",
+  "commonHidePassword": "إخفاء كلمة المرور",
+  "commonCamera": "الكاميرا",
+  "commonGallery": "معرض الصور",
+  "commonDone": "تم",
+  "errorGeneric": "حدث خطأ غير متوقع. حاول مرة أخرى.",
+  "errorNetwork": "تعذر الاتصال. تحقق من الإنترنت وحاول مرة أخرى.",
+  "errorPermission": "ليست لديك صلاحية لتنفيذ هذا الإجراء.",
+  "errorRateLimited": "يمكنك إرسال طلب جديد بعد بضع دقائق.",
+  "errorAuthInvalid": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+  "errorTooManyAttempts": "محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.",
+  "errorEmailInUse": "تعذر إنشاء الحساب بهذا البريد. جرّب تسجيل الدخول أو استعادة كلمة المرور.",
+  "errorOtpInvalid": "الرمز غير صحيح أو انتهت صلاحيته.",
+  "errorPhoneInUse": "رقم الهاتف مرتبط بحساب آخر.",
+  "errorEmailNotConfirmed": "يجب تأكيد بريدك الإلكتروني أولًا. افتح الرسالة التي أرسلناها لك ثم سجّل الدخول.",
+  "offlineTitle": "لا يوجد اتصال بالإنترنت",
+  "offlineBody": "بعض البيانات قد لا تكون محدّثة. سنعيد المحاولة تلقائيًا عند عودة الاتصال.",
+  "configMissingTitle": "التطبيق غير مُهيأ بعد",
+  "configMissingBody": "لم يتم ضبط إعدادات الاتصال بالخادم لهذه النسخة. راجع ملف mobile/README.md.",
+  "onboarding1Title": "دواؤك الفائض.. أمل لغيرك",
+  "onboarding1Body": "تبرّع بالأدوية التي لم تعد تحتاجها بدل أن تنتهي صلاحيتها في الدرج.",
+  "onboarding2Title": "مراجعة صيدلي مرخّص",
+  "onboarding2Body": "كل دواء يُفحص ويُعتمد من صيدلية أو جهة مرخّصة قبل أن يصبح متاحًا.",
+  "onboarding3Title": "تصل لمن يحتاجها فعلًا",
+  "onboarding3Body": "طلبات المستفيدين تُراجع بعناية، ويتم الاستلام من جهة معتمدة فقط.",
+  "onboardingStart": "ابدأ الآن",
+  "authLoginTitle": "أهلًا بعودتك",
+  "authLoginSubtitle": "سجّل دخولك لمتابعة تبرعاتك وطلباتك",
+  "authEmail": "البريد الإلكتروني",
+  "authPassword": "كلمة المرور",
+  "authLogin": "تسجيل الدخول",
+  "authNoAccount": "ليس لديك حساب؟",
+  "authCreateAccount": "إنشاء حساب",
+  "authHaveAccount": "لديك حساب بالفعل؟",
+  "authForgotPassword": "نسيت كلمة المرور؟",
+  "authResetSent": "إذا كان البريد مسجلًا لدينا فستصلك رسالة لاستعادة كلمة المرور.",
+  "authCheckEmail": "تم إنشاء الحساب. أرسلنا رسالة تأكيد إلى بريدك؛ افتحها ثم سجّل الدخول.",
+  "authRegisterTitle": "إنشاء حساب جديد",
+  "authRegisterSubtitle": "خطوة صغيرة لبداية خير كبير",
+  "authFullName": "الاسم الكامل",
+  "authConfirmPassword": "تأكيد كلمة المرور",
+  "authPasswordHint": "12 حرفًا على الأقل. يمكنك استخدام عبارة يسهل تذكرها.",
+  "authPasswordTooShort": "كلمة المرور يجب أن تكون 12 حرفًا على الأقل.",
+  "authPasswordCommon": "كلمة المرور شائعة جدًا. اختر كلمة أقوى.",
+  "authPasswordMismatch": "كلمتا المرور غير متطابقتين.",
+  "authEmailInvalid": "أدخل بريدًا إلكترونيًا صحيحًا.",
+  "authAcceptTerms": "أوافق على الشروط وسياسة الخصوصية",
+  "authMustAcceptTerms": "يجب الموافقة على الشروط وسياسة الخصوصية.",
+  "authLogout": "تسجيل الخروج",
+  "authLogoutConfirm": "هل تريد تسجيل الخروج؟",
+  "roleChooseTitle": "كيف تريد أن تشارك؟",
+  "roleChooseSubtitle": "يمكنك تغيير الاختيار لاحقًا بين المتبرع والمستفيد.",
+  "roleDonor": "متبرع",
+  "roleDonorDesc": "لدي أدوية فائضة وأريد التبرع بها",
+  "roleBeneficiary": "مستفيد",
+  "roleBeneficiaryDesc": "أحتاج دواءً ولا أستطيع تحمل تكلفته",
+  "rolePharmacist": "صيدلي / صيدلية",
+  "rolePharmacistDesc": "جهة مرخّصة تستقبل الأدوية وتراجعها",
+  "roleDoctor": "طبيب استشاري",
+  "roleDoctorDesc": "مراجعة طبية للطلبات المحالة",
+  "roleCharity": "جمعية خيرية",
+  "roleCharityDesc": "المساعدة في التحقق والتوزيع",
+  "roleAdmin": "الإدارة",
+  "roleProfessionalNote": "الحسابات المهنية لا تُفعّل إلا بعد مراجعة المستندات من الإدارة.",
+  "governorate": "المحافظة",
+  "governorateChoose": "اختر المحافظة",
+  "otpTitle": "تأكيد رقم الهاتف",
+  "otpSubtitle": "نحتاج لتأكيد رقمك لحماية المنصة من الطلبات الوهمية.",
+  "otpPhone": "رقم الهاتف المحمول",
+  "otpPhoneHint": "مثال: 01012345678",
+  "otpPhoneInvalid": "أدخل رقم هاتف مصري صحيحًا.",
+  "otpSend": "إرسال الرمز",
+  "otpCode": "رمز التحقق",
+  "otpSentTo": "أرسلنا رمزًا مكونًا من 6 أرقام إلى {phone}",
+  "@otpSentTo": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "otpVerify": "تأكيد",
+  "otpResend": "إعادة إرسال الرمز",
+  "otpResendIn": "إعادة الإرسال بعد {seconds} ث",
+  "@otpResendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "otpVerified": "تم تأكيد رقم الهاتف",
+  "otpRequiredTitle": "تأكيد الهاتف مطلوب",
+  "otpRequiredBody": "لإرسال طلب أو تبرع، يجب تأكيد رقم هاتفك أولًا.",
+  "pendingTitle": "حسابك قيد المراجعة",
+  "pendingBody": "شكرًا لانضمامك. ستراجع الإدارة بياناتك ومستنداتك المهنية، وسنخطرك فور التفعيل.",
+  "pendingCompleteProfile": "استكمال البيانات المهنية",
+  "pendingStepsTitle": "خطوات تفعيل حسابك",
+  "pendingStepAccount": "إنشاء الحساب واختيار نوعه",
+  "pendingStepAccountDesc": "البريد الإلكتروني، الاسم، المحافظة ونوع الحساب",
+  "pendingStepProfile": "البيانات المهنية والترخيص",
+  "pendingStepProfileDesc": "التخصص، رقم القيد بالنقابة، جهة العمل وصورة الكارنيه أو الترخيص",
+  "pendingStepFacility": "تسجيل الصيدلية / الجمعية",
+  "pendingStepFacilityDesc": "اسم الجهة، المحافظة، العنوان، الهاتف ورقم ترخيص الجهة",
+  "pendingStepReview": "مراجعة الإدارة والتفعيل",
+  "pendingStepReviewDesc": "تراجع الإدارة المستندات وتفعّل الحساب، وتصلك رسالة فور التفعيل",
+  "pendingStepDone": "تم",
+  "pendingStepStart": "ابدأ",
+  "pendingStepEdit": "تعديل",
+  "pendingStepWaiting": "قيد المراجعة",
+  "suspendedTitle": "الحساب موقوف",
+  "suspendedBody": "تم إيقاف هذا الحساب. تواصل مع الدعم لمزيد من المعلومات.",
+  "navHome": "الرئيسية",
+  "navSearch": "البحث",
+  "navMyRequests": "طلباتي",
+  "navNotifications": "الإشعارات",
+  "navAccount": "حسابي",
+  "navDonate": "تبرع",
+  "navMyDonations": "تبرعاتي",
+  "navDashboard": "لوحة التحكم",
+  "navTasks": "المهام",
+  "navHistory": "السجل",
+  "navAdmin": "الإدارة",
+  "homeGreeting": "أهلًا، {name}",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMessageBeneficiary": "نحن هنا لنساعدك في الوصول لدوائك بأمان.",
+  "homeMessageDonor": "تبرعك القادم قد يكون سببًا في شفاء أحدهم.",
+  "homeSearchHint": "ابحث باسم الدواء أو المادة الفعالة",
+  "homeNeedMedicine": "محتاج دواء",
+  "homeNeedMedicineSub": "قدّم طلبًا وسنراجعه",
+  "homeHaveSurplus": "عندي دواء فائض",
+  "homeHaveSurplusSub": "تبرّع عبر جهة معتمدة",
+  "homeServices": "كل الخدمات",
+  "homeLocationUnset": "اختر محافظتك",
+  "homeBanner1Title": "دواك الزيادة",
+  "homeBanner1Accent": "ينقذ غيرك",
+  "homeBanner1Sub": "تبرّع بأدويتك السليمة عن طريق صيدلية معتمدة",
+  "homeBanner1Cta": "تبرّع الآن",
+  "homeBanner2Title": "محتاج دوا؟",
+  "homeBanner2Accent": "اطلبه مجانًا",
+  "homeBanner2Sub": "قدّم طلبك وصيدلي مرخّص هيراجعه",
+  "homeBanner2Cta": "اطلب دوا",
+  "homeBanner3Title": "أقرب صيدلية",
+  "homeBanner3Accent": "مشاركة جنبك",
+  "homeBanner3Sub": "اعرف أماكن التسليم والاستلام في محافظتك",
+  "homeBanner3Cta": "افتح الخريطة",
+  "homePerkFree": "مجاني تمامًا",
+  "homePerkVerified": "مراجعة صيدلي",
+  "homePerkSafe": "آمن وموثوق",
+  "homeAvailable":"أدوية معتمدة ومتاحة",
+  "homeFacilities": "جهات مشاركة",
+  "homeLatestUpdates": "آخر التحديثات",
+  "homeHowItWorks": "كيف يعمل حياة لغيرك؟",
+  "how1": "تسجّل التبرع بالدواء وتسلّمه لصيدلية معتمدة",
+  "how2": "يفحص الصيدلي الصلاحية والعبوة وظروف التخزين",
+  "how3": "يُعرض الدواء المعتمد فقط للمستفيدين",
+  "how4": "يُراجع طلب المستفيد ويُستلم الدواء من الجهة المعتمدة",
+  "homeImpact": "أثر المنصة",
+  "homeImpactAvailable": "دواء متاح",
+  "homeImpactFacilities": "جهة معتمدة",
+  "homeNoUpdates": "لا توجد تحديثات بعد",
+  "searchTitle": "البحث عن دواء",
+  "searchHint": "اسم الدواء أو المادة الفعالة",
+  "searchAllGovernorates": "كل المحافظات",
+  "searchNoResults": "لا توجد نتائج مطابقة",
+  "searchNoResultsBody": "لم نجد دواءً معتمدًا بهذا الاسم الآن. يمكنك تقديم طلب وسنخطرك عند توفره.",
+  "searchRequestInstead": "قدّم طلبًا لهذا الدواء",
+  "searchEmptyCatalog": "لا توجد أدوية معتمدة متاحة حاليًا",
+  "searchEmptyCatalogBody": "الأدوية تظهر هنا فقط بعد فحصها واعتمادها من صيدلية مرخّصة.",
+  "medicineDetails": "تفاصيل الدواء",
+  "medicineName": "اسم الدواء",
+  "medicineNameHint": "مثال: Concor 5mg",
+  "activeIngredient": "المادة الفعالة",
+  "strength": "التركيز",
+  "strengthHint": "مثال: 500 مجم",
+  "dosageForm": "الشكل الدوائي",
+  "quantity": "الكمية (عدد العبوات)",
+  "category": "الفئة",
+  "expiry": "تاريخ الصلاحية",
+  "expiryMonth": "الشهر",
+  "expiryYear": "السنة",
+  "expiryTooSoon": "يجب أن تكون الصلاحية بعد شهرين على الأقل من الشهر الحالي.",
+  "availableAt": "متاح لدى",
+  "approvedByFacility": "تم فحصه واعتماده من جهة مرخّصة",
+  "medicalDisclaimer": "لا تستخدم أي دواء دون استشارة طبيب. الصرف يتم فقط عبر صيدلي في جهة معتمدة.",
+  "requestThisMedicine": "اطلب هذا الدواء",
+  "reportProblem": "الإبلاغ عن مشكلة",
+  "formTablets": "أقراص",
+  "formCapsules": "كبسولات",
+  "formSyrup": "شراب",
+  "formInjection": "حقن",
+  "formCream": "كريم / مرهم",
+  "formDrops": "قطرة",
+  "formInhaler": "بخاخ",
+  "formOther": "أخرى",
+  "donateTitle": "إضافة تبرع",
+  "donateStepMedicine": "بيانات الدواء",
+  "donateStepPhotos": "صور الدواء",
+  "donateStepDropoff": "جهة التسليم",
+  "donateStepReview": "المراجعة",
+  "donateRulesTitle": "قبل أن تتبرع",
+  "donateRule1": "العبوة أصلية ومغلقة والشرائط سليمة",
+  "donateRule2": "الصلاحية متبقية لشهرين على الأقل",
+  "donateRule3": "لا أدوية سائلة مفتوحة أو أدوية تحتاج تبريدًا مستمرًا",
+  "donateRule4": "التبرع مجاني تمامًا ولا يُقبل أي مقابل",
+  "donateRulesAccept": "أؤكد أن الدواء يطابق الشروط",
+  "storageNote": "ملاحظات التخزين",
+  "storageNoteHint": "مثال: محفوظ في درجة حرارة الغرفة بعيدًا عن الشمس",
+  "photosHint": "أضف من 1 إلى 4 صور واضحة للعبوة وتاريخ الصلاحية",
+  "photosAdd": "إضافة صورة",
+  "photosRequired": "أضف صورة واحدة على الأقل",
+  "photoTooLarge": "حجم الصورة أكبر من 5 ميجابايت",
+  "dropoffHint": "اختر الصيدلية أو الجهة المعتمدة التي ستسلّم إليها الدواء. لا يتم التسليم بين الأفراد.",
+  "dropoffNone": "لا توجد جهات معتمدة في هذه المحافظة بعد",
+  "donateSubmit": "إرسال التبرع للمراجعة",
+  "donateSuccessTitle": "تم إرسال تبرعك",
+  "donateSuccessBody": "ستراجع الصيدلية بياناتك. سلّم الدواء للجهة المختارة عندما يُطلب منك ذلك.",
+  "myDonations": "تبرعاتي",
+  "myDonationsEmpty": "لم تضف أي تبرعات بعد",
+  "myDonationsEmptyBody": "ابدأ بأول تبرع، وتابع حالته خطوة بخطوة.",
+  "donationDetails": "تفاصيل التبرع",
+  "withdrawDonation": "سحب التبرع",
+  "withdrawConfirm": "هل تريد سحب هذا التبرع؟",
+  "requestTitle": "طلب دواء",
+  "requestStepMedicine": "الدواء المطلوب",
+  "requestStepPrescription": "الروشتة",
+  "requestStepContact": "بيانات التواصل",
+  "requestStepFacility": "جهة الاستلام",
+  "requestForSomeoneElse": "أطلب لشخص آخر",
+  "patientName": "اسم المريض",
+  "relation": "صلة القرابة",
+  "notes": "ملاحظات",
+  "notesHint": "أي معلومات تساعد في مراجعة الطلب",
+  "requiresPrescription": "هذا الدواء يحتاج روشتة",
+  "prescriptionHint": "ارفع صورة واضحة للروشتة (حتى 3 ملفات). تُعرض فقط للمختصين المكلّفين بطلبك.",
+  "prescriptionAdd": "رفع الروشتة",
+  "prescriptionRequired": "الروشتة مطلوبة لهذا الدواء",
+  "contactName": "الاسم بالكامل",
+  "contactAddress": "العنوان (المنطقة)",
+  "contactPrivacy": "بياناتك لا تظهر للطبيب، وتظهر فقط للصيدلي المسؤول عن طلبك.",
+  "facilityChoose": "اختر جهة الاستلام",
+  "requestSubmit": "إرسال الطلب",
+  "requestSuccessTitle": "تم إرسال طلبك",
+  "requestSuccessBody": "سيتم مراجعة الطلب من مختص. تابع الحالة من «طلباتي».",
+  "myRequests": "طلباتي",
+  "myRequestsEmpty": "لا توجد طلبات بعد",
+  "myRequestsEmptyBody": "عندما تقدم طلبًا ستتابع حالته هنا.",
+  "requestDetails": "تفاصيل الطلب",
+  "requestTimeline": "سجل التحديثات",
+  "approvedPickupBody": "تمت الموافقة على طلبك. يُصرف الدواء فقط من خلال الصيدلي في الجهة المعتمدة المختارة، مع إبراز إثبات الهوية.",
+  "cancelRequest": "إلغاء الطلب",
+  "cancelRequestConfirm": "هل تريد إلغاء هذا الطلب؟",
+  "infoRequested": "مطلوب معلومات إضافية",
+  "infoResponse": "ردك",
+  "sendResponse": "إرسال الرد",
+  "rejectionReason": "سبب الرفض",
+  "appeal": "تقديم اعتراض",
+  "appealReason": "سبب الاعتراض",
+  "appealHint": "اشرح لماذا تعتقد أن القرار يحتاج مراجعة (10 أحرف على الأقل)",
+  "appealSent": "تم إرسال الاعتراض وسيُراجع من الإدارة",
+  "appealUsed": "تم استخدام حق الاعتراض لهذا الطلب",
+  "statusSubmitted": "تم الإرسال",
+  "statusUnderReview": "قيد المراجعة",
+  "statusNeedsInfo": "مطلوب استكمال",
+  "statusMedicalReview": "مراجعة طبية",
+  "statusPharmacyReview": "مراجعة صيدلانية",
+  "statusApproved": "معتمد",
+  "statusRejected": "مرفوض",
+  "statusAppealed": "اعتراض قيد المراجعة",
+  "statusFulfilled": "تم الصرف",
+  "statusCancelled": "ملغي",
+  "statusAccepted": "مقبول",
+  "statusReceived": "تم الاستلام بالصيدلية",
+  "statusAvailable": "متاح للمستفيدين",
+  "statusDispensed": "تم الصرف",
+  "statusWithdrawn": "مسحوب",
+  "statusWithdrawnByFacility": "أُزيل من القائمة",
+  "statusPending": "قيد المراجعة",
+  "statusActive": "مفعّل",
+  "statusSuspended": "موقوف",
+  "staffDashboard": "لوحة التحكم",
+  "staffQueueNew": "جديدة",
+  "staffQueueInReview": "قيد المراجعة",
+  "staffQueueNeedsInfo": "تحتاج استكمال",
+  "staffQueueDone": "منتهية",
+  "staffTotalAssigned": "إجمالي المحال إليك",
+  "staffRequests": "طلبات الأدوية",
+  "staffDonations": "التبرعات الواردة",
+  "staffNoTasks": "لا توجد مهام حاليًا",
+  "staffNoTasksBody": "ستظهر هنا الطلبات والتبرعات المحالة إليك.",
+  "staffHistoryEmpty": "لا يوجد سجل بعد",
+  "reviewRequest": "مراجعة الطلب",
+  "reviewDonation": "مراجعة التبرع",
+  "reviewDocuments": "المستندات الطبية",
+  "reviewNoDocuments": "لا توجد مستندات مرفقة",
+  "reviewDocumentLoadFailed": "تعذر عرض المستند",
+  "reviewInternalNotes": "ملاحظات مهنية داخلية",
+  "reviewAddNote": "إضافة ملاحظة",
+  "reviewNoteHint": "تظهر للمراجعين فقط، ولا تظهر للمستفيد",
+  "reviewRiskFlags": "مؤشرات تحتاج انتباه",
+  "riskDuplicatePrescription": "نفس صورة الروشتة استُخدمت في طلب آخر",
+  "riskManyRequests": "عدد كبير من الطلبات من نفس الحساب مؤخرًا",
+  "riskNoPrescription": "دواء يحتاج روشتة بدون مرفقات",
+  "riskNone": "لا توجد مؤشرات خطر تلقائية. القرار النهائي يعود للمراجع.",
+  "riskAutoNote": "المؤشرات مساعدة فقط ولا تعني الرفض. لا يُعتمد أي طلب آليًا.",
+  "actionStartReview": "بدء المراجعة",
+  "actionApprove": "اعتماد",
+  "actionApproveMedical": "اعتماد المراجعة الطبية",
+  "actionReject": "رفض",
+  "actionRequestInfo": "طلب معلومات إضافية",
+  "actionSendToDoctor": "إحالة لمراجعة طبية",
+  "actionSendToPharmacy": "تحويل لمراجعة صيدلانية",
+  "actionFulfil": "تسجيل الصرف",
+  "actionAccept": "قبول التبرع",
+  "actionMarkReceived": "تأكيد الاستلام",
+  "actionMakeAvailable": "إتاحة للمستفيدين",
+  "actionUnlist": "إزالة من القائمة",
+  "actionReasonHint": "اكتب السبب بوضوح (5 أحرف على الأقل)",
+  "actionInfoHint": "ما المطلوب من المستفيد؟",
+  "actionDone": "تم تحديث الحالة",
+  "dispensingDisabled": "الصرف الفعلي غير مفعّل بعد على المنصة حتى اعتماد المسار القانوني والطبي.",
+  "doctorScopeNote": "المراجعة الطبية لا تتضمن تشخيصًا أو إصدار وصفات، ولا تعتمد صرف الدواء.",
+  "checksTitle": "فحص الصيدلي",
+  "checkExpiry": "الصلاحية مطابقة ومتبقية لفترة كافية",
+  "checkPackaging": "العبوة أصلية وسليمة",
+  "checkStorage": "ظروف التخزين مناسبة",
+  "checkNotRestricted": "ليس من الأدوية المقيدة أو المخدرة",
+  "batchNumber": "رقم التشغيلة",
+  "checksRequired": "يجب تأكيد جميع الفحوصات قبل القبول",
+  "adminTitle": "الإدارة",
+  "adminMobileNote": "هذه نسخة مختصرة للمتابعة السريعة. لوحة الإدارة الكاملة على الويب.",
+  "adminPendingAccounts": "حسابات بانتظار الاعتماد",
+  "adminPendingFacilities": "جهات بانتظار الاعتماد",
+  "adminNoPending": "لا توجد حسابات بانتظار الاعتماد",
+  "adminAwaitingDoctor": "طلبات بانتظار إسناد طبيب",
+  "adminAppeals": "اعتراضات",
+  "adminActivate": "تفعيل",
+  "adminRejectAccount": "رفض",
+  "adminSuspend": "إيقاف",
+  "adminAssignDoctor": "إسناد لطبيب",
+  "adminChooseDoctor": "اختر الطبيب",
+  "adminFacility": "الجهة التابع لها",
+  "adminStatUsers": "المستخدمون",
+  "adminStatOpenRequests": "طلبات مفتوحة",
+  "adminStatDonations": "تبرعات",
+  "notificationsTitle": "الإشعارات",
+  "notificationsEmpty": "لا توجد إشعارات",
+  "notificationsEmptyBody": "سنخطرك هنا بأي تحديث على طلباتك وتبرعاتك.",
+  "notificationsMarkAllRead": "تحديد الكل كمقروء",
+  "profileTitle": "حسابي",
+  "profileEdit": "تعديل البيانات",
+  "profilePhone": "الهاتف",
+  "profilePhoneNotVerified": "غير مؤكد",
+  "profileVerifyPhone": "تأكيد الهاتف",
+  "profileSwitchRole": "التبديل إلى {role}",
+  "@profileSwitchRole": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "profileProfessional": "البيانات المهنية",
+  "profileDeleteAccount": "طلب حذف الحساب والبيانات",
+  "profileDeleteConfirm": "سيتم إرسال طلب حذف حسابك وبياناتك للإدارة، وتنفيذه خلال 30 يومًا وفق سياسة الاحتفاظ بالبيانات. هل أنت متأكد؟",
+  "profileDeleteRequested": "تم استلام طلب حذف الحساب",
+  "profileSaved": "تم حفظ البيانات",
+  "professionalTitle": "البيانات المهنية",
+  "professionalSpecialty": "التخصص",
+  "professionalLicense": "رقم الترخيص / القيد المهني",
+  "professionalWorkplace": "جهة العمل",
+  "professionalYears": "سنوات الخبرة",
+  "professionalBio": "نبذة تعريفية",
+  "professionalLinks": "روابط مهنية",
+  "professionalLicenseFiles": "مستندات الترخيص",
+  "professionalLicenseFilesHint": "صورة أو PDF لكارنيه النقابة أو الترخيص. تُعرض للإدارة فقط.",
+  "professionalVerified": "تم التحقق",
+  "professionalNotVerified": "بانتظار التحقق",
+  "professionalLockedNote": "بيانات الترخيص لا يمكن تعديلها بعد التحقق. تواصل مع الإدارة لأي تصحيح.",
+  "facilityRegisterTitle": "تسجيل الجهة",
+  "facilityName": "اسم الصيدلية / الجهة",
+  "facilityAddress": "العنوان",
+  "facilityPhone": "هاتف الجهة",
+  "facilityLicense": "رقم ترخيص الجهة",
+  "facilityTypePharmacy": "صيدلية",
+  "facilityTypeCharity": "جمعية خيرية",
+  "facilitySubmitted": "تم إرسال بيانات الجهة للمراجعة",
+  "settingsTitle": "الإعدادات",
+  "settingsLanguage": "اللغة",
+  "settingsTheme": "المظهر",
+  "themeSystem": "حسب النظام",
+  "themeLight": "فاتح",
+  "themeDark": "داكن",
+  "settingsNotifications": "تفضيلات الإشعارات",
+  "notifRequestUpdates": "تحديثات الطلبات",
+  "notifDonationUpdates": "تحديثات التبرعات",
+  "notifAvailability": "توفر دواء طلبته",
+  "notifAdmin": "إشعارات إدارية مهمة",
+  "supportTitle": "الدعم والمساعدة",
+  "supportFaq1Q": "هل يمكنني تسليم الدواء مباشرة لشخص محتاج؟",
+  "supportFaq1A": "لا. حفاظًا على سلامة المرضى، يتم التسليم والصرف فقط عبر صيدلية أو جهة مرخّصة بعد الفحص.",
+  "supportFaq2Q": "لماذا رُفض تبرعي؟",
+  "supportFaq2A": "يُرفض الدواء إذا كانت صلاحيته قريبة أو العبوة غير سليمة أو ظروف تخزينه غير مناسبة. ستجد السبب في تفاصيل التبرع.",
+  "supportFaq3Q": "من يرى روشتتي؟",
+  "supportFaq3A": "فقط المختصون المكلّفون بطلبك (الصيدلي و/أو الطبيب المراجع) والإدارة عند الحاجة.",
+  "supportFaq4Q": "هل الخدمة مجانية؟",
+  "supportFaq4A": "نعم، حياة لغيرك مبادرة خيرية ولا يُسمح بأي مقابل مادي.",
+  "supportReport": "الإبلاغ عن مشكلة",
+  "reportTitle": "الإبلاغ عن مشكلة",
+  "reportType": "نوع البلاغ",
+  "reportTypeMedicine": "دواء مشكوك فيه",
+  "reportTypeFacility": "جهة",
+  "reportTypeRequest": "طلب أو عملية",
+  "reportTypeApp": "مشكلة في التطبيق",
+  "reportReason": "العنوان",
+  "reportDetails": "التفاصيل",
+  "reportSent": "تم إرسال البلاغ. شكرًا لمساعدتك.",
+  "aboutTitle": "عن حياة لغيرك",
+  "aboutBody": "حياة لغيرك مبادرة مجتمعية لتقليل هدر الأدوية وإيصال الأدوية الفائضة السليمة إلى من يحتاجها، عبر صيدليات وجهات مرخّصة، وبمراجعة مختصين.",
+  "aboutNotPharmacy": "حياة لغيرك ليس صيدلية إلكترونية، ولا يبيع الأدوية، ولا يسمح بتداولها بين الأفراد.",
+  "aboutVersion": "الإصدار {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "legalTerms": "الشروط والأحكام",
+  "legalPrivacy": "سياسة الخصوصية",
+  "legalMedical": "إخلاء المسؤولية الطبية",
+  "legalDraftNote": "مسودة أولية — يجب مراجعتها قانونيًا قبل الإطلاق.",
+  "legalTermsBody": "1. حياة لغيرك منصة خيرية تنظيمية ولا تبيع الأدوية.\n2. يُمنع عرض أو طلب أي مقابل مادي.\n3. يتم استلام الأدوية وفحصها وصرفها عبر جهات مرخّصة فقط.\n4. للمنصة والجهات المعتمدة رفض أي دواء أو طلب لا يطابق الضوابط.\n5. يُحظر تقديم بيانات أو مستندات غير صحيحة، وقد يؤدي ذلك لإيقاف الحساب.\n6. يحق للمستخدم الاعتراض مرة واحدة على قرار رفض الطلب.",
+  "legalPrivacyBody": "نجمع الحد الأدنى من البيانات اللازمة لتشغيل الخدمة: الاسم، رقم الهاتف المؤكد، المحافظة، بيانات الأدوية، والروشتات عند الحاجة.\n\nالروشتات والمستندات الطبية تُخزن بشكل خاص ولا يصل إليها إلا المختصون المكلّفون بطلبك والإدارة عند الحاجة. الطبيب المراجع لا يرى بيانات التواصل الخاصة بك.\n\nكل وصول أو إجراء حساس يُسجل في سجل تدقيق.\n\nيمكنك طلب حذف حسابك وبياناتك من صفحة «حسابي»، ويتم التنفيذ خلال 30 يومًا، مع الاحتفاظ بما يلزم قانونًا من سجلات.",
+  "legalMedicalBody": "المعلومات في التطبيق ليست نصيحة طبية. لا تستخدم أي دواء دون استشارة طبيب. المراجعة الطبية في حياة لغيرك تقتصر على التحقق من ملاءمة الطلب، ولا تشمل التشخيص أو إصدار وصفات.",
+  "adminAdd": "إضافة",
+  "adminAll": "الكل",
+  "adminAnswerAr": "الإجابة (عربي)",
+  "adminAnswerEn": "الإجابة (إنجليزي)",
+  "adminBanApprove": "تأكيد الحظر",
+  "adminBanReject": "رفض الطلب",
+  "adminBanRequestedBy": "طلب الحظر: {name}",
+  "@adminBanRequestedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminBanRequests": "طلبات الحظر",
+  "adminBanUser": "حظر",
+  "adminBannedEmails": "البريد المحظور",
+  "adminBansHint": "طلبات الأطباء والصيادلة، والبريد المحظور، وحظر مستخدم",
+  "adminBansTitle": "الحظر",
+  "adminBodyAr": "المحتوى (عربي)",
+  "adminBodyEn": "المحتوى (إنجليزي)",
+  "adminContactHint": "الهاتف وواتساب والبريد والعنوان",
+  "adminCoordsHint": "انسخ الإحداثيات من خرائط جوجل (اضغط مطولًا على المكان).",
+  "adminDelete": "حذف",
+  "adminEdit": "تعديل",
+  "adminEditPage": "تعديل الصفحة",
+  "adminFeedbackHint": "اقرأ الشكاوى والاقتراحات ورُد عليها",
+  "adminHasCoords": "على الخريطة",
+  "adminHelpHint": "إضافة وتعديل وترتيب وإخفاء",
+  "adminHidden": "مخفي",
+  "adminLatitude": "خط العرض",
+  "adminLocationsHint": "إحداثيات ومواعيد عمل الصيدليات والجمعيات",
+  "adminLongitude": "خط الطول",
+  "adminManageHint": "المحتوى، الشكاوى، الحظر، المواقع، بيانات التواصل",
+  "adminManageTitle": "إدارة التطبيق",
+  "adminNoBanned": "لا يوجد بريد محظور",
+  "adminNoCoords": "بدون إحداثيات",
+  "adminOpenReference": "فتح الطلب/التبرع",
+  "adminPagesHint": "من نحن، عن التطبيق، الخصوصية، الأمان، الشروط",
+  "adminPagesTitle": "صفحات المحتوى",
+  "adminPublished": "منشور (ظاهر للمستخدمين)",
+  "adminQuestionAr": "السؤال (عربي)",
+  "adminQuestionEn": "السؤال (إنجليزي)",
+  "adminReviewHint": "الحسابات والمنشآت والطلبات المعلقة",
+  "adminSearchUsers": "ابحث بالاسم أو البريد",
+  "adminSortOrder": "الترتيب",
+  "adminStatBanRequests": "طلبات حظر",
+  "adminStatBanned": "محظور",
+  "adminStatFeedback": "رسائل مفتوحة",
+  "adminStatusActive": "مفعّل",
+  "adminStatusPending": "قيد المراجعة",
+  "adminStatusRejected": "مرفوض",
+  "adminStatusSuspended": "موقوف",
+  "adminTitleAr": "العنوان (عربي)",
+  "adminTitleEn": "العنوان (إنجليزي)",
+  "adminUnban": "رفع الحظر",
+  "adminUsers": "المستخدمون",
+  "authEmailBanned": "هذا البريد الإلكتروني محظور من التسجيل في حياة لغيرك.",
+  "banRequestHint": "اكتب سبب طلب الحظر بوضوح (مثال: روشتة مزورة)",
+  "banRequestSend": "إرسال للمدير",
+  "banRequestSent": "تم إرسال طلب الحظر للمدير",
+  "banRequestTitle": "طلب حظر المستخدم",
+  "feedbackAdminReply": "رد الإدارة",
+  "feedbackComplaint": "شكوى",
+  "feedbackLoginBody": "سجّل الدخول لإرسال شكوى أو اقتراح ومتابعة الرد عليه. ويمكنك التواصل معنا مباشرة من صفحة «تواصل معنا».",
+  "feedbackLoginTitle": "سجّل الدخول أولًا",
+  "feedbackMessage": "الرسالة",
+  "feedbackMessageHint": "اكتب التفاصيل (10 أحرف على الأقل)",
+  "feedbackMine": "رسائلي",
+  "feedbackNone": "لا توجد رسائل",
+  "feedbackSent": "تم الإرسال، سنرد عليك قريبًا",
+  "feedbackStatusClosed": "تم الحل",
+  "feedbackStatusInProgress": "قيد المتابعة",
+  "feedbackStatusOpen": "جديدة",
+  "feedbackSuggestion": "اقتراح",
+  "feedbackTitle": "الشكاوى والاقتراحات",
+  "infoAboutUs": "من نحن",
+  "infoAddress": "العنوان",
+  "infoAllGovernorates": "كل المحافظات",
+  "infoCall": "اتصال",
+  "infoCharity": "جمعية",
+  "infoContact": "تواصل معنا",
+  "infoContactEmpty": "لم تُضف بيانات التواصل بعد. يمكنك إرسال رسالة من «الشكاوى والاقتراحات».",
+  "infoContactIntro": "يسعدنا تواصلك معنا لأي سؤال أو مشكلة.",
+  "infoFaq": "الأسئلة الشائعة",
+  "infoGuide": "دليل التطبيق",
+  "infoGuideIntro": "خطوات بسيطة لاستخدام حياة لغيرك.",
+  "infoHubTitle": "عن حياة لغيرك والمساعدة",
+  "infoLocations": "المواقع الجغرافية",
+  "infoNoLocations": "لا توجد مواقع",
+  "infoNoLocationsBody": "لا توجد صيدليات أو جمعيات معتمدة في هذه المحافظة بعد.",
+  "infoNothingYet": "لا يوجد محتوى بعد",
+  "infoOpenMap": "الخريطة",
+  "infoPharmacy": "صيدلية",
+  "infoPrivacySecurity": "الخصوصية والأمان",
+  "infoSecurity": "الأمان",
+  "infoSecurityBody": "بياناتك مشفّرة أثناء النقل، وكل مستخدم يرى بياناته فقط، والملفات الطبية محفوظة بشكل خاص.",
+  "infoStillNeedHelp": "لم تجد إجابتك؟ تواصل معنا",
+  "infoUpdatedAt": "آخر تحديث: {date}",
+  "@infoUpdatedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "infoWebsite": "الموقع الإلكتروني",
+  "infoWhatsapp": "واتساب",
+  "infoWorkingHours": "مواعيد العمل",
+  "profileChoosePhoto": "اختيار صورة",
+  "profilePhotoSaved": "تم حفظ الصورة",
+  "profileRemovePhoto": "حذف الصورة",
+  "profileTakePhoto": "التقاط صورة",
+  "settingsNotificationSound": "صوت الإشعارات",
+  "settingsNotificationSoundHint": "تشغيل صوت عند وصول إشعار جديد",
+  "infoCannotOpen": "تعذّر فتح الرابط على هذا الجهاز",
+  "engagementSection": "التبرع والأثر",
+  "commonEdit": "تعديل",
+  "settingsTextSize": "حجم الخط",
+  "textSizeNormal": "عادي",
+  "textSizeLarge": "كبير",
+  "textSizeLargest": "كبير جدًا",
+  "textSizeHint": "يكبّر الكتابة في كل التطبيق لسهولة القراءة.",
+  "maintenanceTitle": "التطبيق تحت الصيانة",
+  "maintenanceBody": "بنحسّن التطبيق دلوقتي وهنرجع قريب. شكرًا لصبرك.",
+  "updateRequiredTitle": "لازم تحدّث التطبيق",
+  "updateRequiredBody": "النسخة دي قديمة ومش مدعومة. حدّث التطبيق عشان تكمل.",
+  "updateNow": "حدّث الآن",
+  "updateAvailable": "فيه نسخة جديدة من التطبيق. اضغط للتحديث.",
+  "featurePausedTitle": "متوقف مؤقتًا",
+  "featurePausedDonations": "استقبال التبرعات متوقف مؤقتًا. جرّب تاني بعد شوية.",
+  "featurePausedRequests": "استقبال طلبات الأدوية متوقف مؤقتًا. جرّب تاني بعد شوية.",
+  "featurePausedRegistration": "إنشاء حسابات جديدة متوقف مؤقتًا.",
+  "impactTitle": "أثرك",
+  "impactHeroPatients": "تبرعاتك وصلت لـ {count} مريض 💚",
+  "@impactHeroPatients": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "impactHeroBoxes": "اتقبل منك {count} علبة دوا 💚",
+  "@impactHeroBoxes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "impactHeroEmpty": "أول علبة تتبرع بيها ممكن تفرق مع حد",
+  "impactHeroSub": "كل علبة سليمة بتوصل لمريض محتاجها بدل ما تترمي.",
+  "impactBoxes": "علب اتقبلت",
+  "impactPatients": "مرضى استفادوا",
+  "impactValue": "قيمة تقريبية وفّرتها",
+  "impactValueEgp": "{amount} ج.م",
+  "@impactValueEgp": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "impactValueNote": "القيمة تقديرية: متوسط {amount} ج.م للعلبة.",
+  "@impactValueNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "impactDonations": "تبرعات سجّلتها",
+  "impactBadges": "شاراتك",
+  "impactDonateAgain": "اتبرع تاني",
+  "badgeFirstBox": "أول خطوة",
+  "badgeFirstBoxBody": "أول علبة اتقبلت منك.",
+  "badgeFiveBoxes": "متبرع منتظم",
+  "badgeTwentyBoxes": "إيد الخير",
+  "badgeFiftyBoxes": "بطل التبرع",
+  "badgeBoxesBody": "{count} علبة اتقبلت منك.",
+  "@badgeBoxesBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "badgeFirstPatient": "وصلت لمريض",
+  "badgeFirstPatientBody": "أول مريض استلم دوا اتبرعت بيه.",
+  "badgeTenPatients": "سند لعشرة",
+  "badgePatientsBody": "{count} مرضى استلموا أدوية منك.",
+  "@badgePatientsBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "badgeCampaigner": "مشارك في حملة",
+  "badgeCampaignerBody": "تبرعت ضمن حملة تبرع.",
+  "badgeAmbassador": "سفير حياة لغيرك",
+  "badgeAmbassadorBody": "{count} أصحاب انضموا بدعوتك.",
+  "@badgeAmbassadorBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inviteTitle": "ادعُ أصحابك",
+  "inviteHeadline": "الخير بيكبر لما نتشارك",
+  "inviteBody": "ابعت التطبيق لأصحابك وأهلك. كل حد ينضم ممكن يتبرع بعلبة توصل لمريض محتاج.",
+  "inviteYourCode": "كود الدعوة بتاعك",
+  "inviteCopy": "انسخ الرسالة",
+  "inviteCopied": "اتنسخت",
+  "inviteShare": "شارك التطبيق",
+  "inviteDefaultMessage": "عندك أدوية زيادة في البيت؟ اتبرع بيها على تطبيق {app} وتوصل لمريض محتاجها، أو اطلب دوا محتاجه.",
+  "@inviteDefaultMessage": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteCodeLine": "كود الدعوة: {code}",
+  "@inviteCodeLine": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteCount": "{count} أصحاب انضموا بدعوتك. شكرًا!",
+  "@inviteCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inviteHaveCode": "معاك كود دعوة؟",
+  "inviteEnterCode": "اكتب الكود (8 حروف)",
+  "inviteRedeem": "تأكيد الكود",
+  "inviteRedeemed": "تم! صاحبك هيعرف إنك انضميت.",
+  "inviteCodeInvalid": "الكود لازم يكون 8 حروف وأرقام.",
+  "waitlistTitle": "قائمة انتظار دوا",
+  "waitlistAdd": "ضيف دوا",
+  "waitlistEmpty": "مش مستني أي دوا",
+  "waitlistEmptyBody": "لو الدوا اللي محتاجه مش موجود، سجّله هنا ويجيلك إشعار أول ما حد يتبرع بيه.",
+  "waitlistExplain": "أول ما الدوا يتوفر في صيدلية في محافظتك هيجيلك إشعار على طول.",
+  "waitlistJoinTitle": "بلّغني لما الدوا يتوفر",
+  "waitlistJoinBody": "اكتب اسم الدوا أو المادة الفعالة، واختار المحافظة.",
+  "waitlistNotifyMe": "بلّغني",
+  "waitlistNotifyMeFor": "بلّغني لما «{name}» يتوفر",
+  "@waitlistNotifyMeFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "waitlistAddedTitle": "تمام، هنبلّغك",
+  "waitlistAddedBody": "أول ما حد يتبرع بالدوا ده ويتراجع في صيدلية، هيجيلك إشعار.",
+  "waitlistRemove": "شيل من القائمة",
+  "waitlistRemoveConfirm": "تشيل الدوا ده من قائمة الانتظار؟",
+  "waitlistLastAlert": "آخر تنبيه: {date}",
+  "@waitlistLastAlert": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "remindersTitle": "تذكير بتاريخ الصلاحية",
+  "remindersAdd": "ضيف دوا عندك",
+  "remindersEdit": "تعديل التذكير",
+  "remindersEmpty": "مفيش أدوية متسجلة",
+  "remindersEmptyBody": "سجّل الأدوية الزيادة اللي في بيتك، وهنفكّرك قبل صلاحيتها ما تقرب عشان تتبرع بيها في الوقت المناسب.",
+  "remindersExplain": "الصيدلية بتقبل الدوا لو فاضل على صلاحيته شهرين أو أكتر، فبنفكّرك قبلها.",
+  "remindersDonateNow": "اتبرع دلوقتي",
+  "remindersDonateBtn": "اتبرع بيه",
+  "remindersMonthsLeft": "فاضل {count} شهر",
+  "@remindersMonthsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remindersExpired": "انتهت صلاحيته",
+  "remindersTooLate": "صلاحيته قربت",
+  "remindersRemindBefore": "فكّرني قبلها بـ",
+  "remindersMonths": "{count} شهور",
+  "@remindersMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remindersSheetHint": "هيجيلك إشعار قبل انتهاء الصلاحية بالمدة اللي اخترتها.",
+  "remindersDelete": "حذف",
+  "remindersDeleteConfirm": "تحذف التذكير ده؟",
+  "donationGuideTitle": "إزاي أعرف الدوا صالح للتبرع؟",
+  "donationGuideTeaser": "بصّ على الصور قبل ما تتبرع عشان تبرعك ميترفضش.",
+  "guideIntro": "الصيدلي بيفحص كل علبة قبل ما يقبلها. لو الدوا مطابق للنقط دي، تبرعك غالبًا هيتقبل.",
+  "guideAcceptTitle": "بيتقبل ✓",
+  "guideRefuseTitle": "مبيتقبلش ✗",
+  "guideSealedTitle": "العلبة مقفولة وسليمة",
+  "guideSealedBody": "العلبة أو الشريط مقفول زي ما اشتريته، ومفيش كسر أو بلل.",
+  "guideExpiryTitle": "فاضل شهرين أو أكتر",
+  "guideExpiryBody": "تاريخ الصلاحية مكتوب وواضح على العلبة، وفاضل عليه شهرين أو أكتر.",
+  "guideLeafletTitle": "الاسم والنشرة واضحين",
+  "guideLeafletBody": "اسم الدوا والتركيز ورقم التشغيلة مقروءين، والنشرة جوه العلبة لو موجودة.",
+  "guideStorageTitle": "متخزّن صح",
+  "guideStorageBody": "كان في مكان ناشف وبعيد عن الشمس والحرارة.",
+  "guideFridgeTitle": "أدوية الثلاجة",
+  "guideFridgeBody": "الإنسولين والحقن والأدوية اللي لازم تتحفظ في التلاجة مش بتتقبل.",
+  "guideShortExpiryTitle": "صلاحية قريبة",
+  "guideShortExpiryBody": "لو فاضل على الصلاحية أقل من شهرين، مش هيلحق يوصل لمريض.",
+  "guideOpenedTitle": "علبة مفتوحة أو شراب مفتوح",
+  "guideOpenedBody": "أي زجاجة أو أنبوبة أو نقط اتفتحت قبل كده مبتتقبلش.",
+  "guideCutTitle": "شرايط متقطعة",
+  "guideCutBody": "الشريط المقصوص اللي ملوش اسم أو صلاحية مكتوبة مبيتقبلش.",
+  "guideControlledTitle": "أدوية مراقبة",
+  "guideControlledBody": "أدوية الجدول والمخدرات والمهدئات المراقبة مبتتقبلش.",
+  "guideFinalNote": "القرار النهائي للصيدلي بعد الفحص، وده لحماية المريض.",
+  "guideReadyToDonate": "دوايا مطابق، هتبرع",
+  "handoverReceiptTitle": "إيصال الاستلام",
+  "handoverReceiptBody": "وريّ الكود ده للصيدلي وقت الاستلام. أول ما يمسحه الطلب بيتقفل ويتوثّق إنك استلمت الدوا.",
+  "handoverManualCode": "كود الاستلام",
+  "handoverKeepPrivate": "متبعتش الكود لحد غير الصيدلي وقت ما تستلم بنفسك.",
+  "handoverDoneTitle": "تم الاستلام",
+  "handoverDoneBody": "اتسلّم الدوا واتأكد بمسح الإيصال في {date}.",
+  "@handoverDoneBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "handoverScanTitle": "مسح إيصال التسليم",
+  "handoverScanSub": "سلّم الدوا للمستفيد",
+  "handoverScanHint": "وجّه الكاميرا على كود QR اللي في موبايل المستفيد.",
+  "handoverTypeHint": "لو الكاميرا مش شغالة، اكتب كود الاستلام اللي ظاهر تحت الـ QR.",
+  "handoverTypeCode": "اكتب الكود",
+  "handoverUseCamera": "استخدم الكاميرا",
+  "handoverTorch": "الكشاف",
+  "handoverConfirm": "تأكيد التسليم",
+  "handoverCameraError": "مش قادرين نفتح الكاميرا. اسمح بالوصول للكاميرا أو اكتب الكود يدويًا.",
+  "handoverSuccessTitle": "تم التسليم ✓",
+  "handoverSuccessBody": "اتسجّل تسليم {medicine} (الكمية {quantity}) واتقفل الطلب.",
+  "@handoverSuccessBody": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
+  "campaignsTitle": "حملات التبرع",
+  "campaignsTeaser": "شارك في حملة ليها هدف، زي أدوية الضغط لشهر رمضان.",
+  "campaignsStaffSub": "اعمل حملة لجمعيتك",
+  "campaignsEmpty": "مفيش حملات دلوقتي",
+  "campaignsEmptyBody": "لما تبدأ حملة تبرع جديدة هتظهر هنا.",
+  "campaignNew": "حملة جديدة",
+  "campaignPending": "بانتظار الموافقة",
+  "campaignActive": "شغالة",
+  "campaignEnded": "انتهت",
+  "campaignRejected": "مرفوضة",
+  "campaignProgress": "{done} من {target} علبة",
+  "@campaignProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignPledged": "{count} علبة في الطريق",
+  "@campaignPledged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "campaignDonors": "{count} متبرع",
+  "@campaignDonors": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "campaignDaysLeft": "فاضل {days} يوم",
+  "@campaignDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "campaignDonate": "اتبرع للحملة",
+  "campaignApprove": "موافقة ونشر",
+  "campaignReject": "رفض",
+  "campaignRejectReason": "سبب الرفض",
+  "campaignEnd": "إنهاء الحملة",
+  "campaignTitleField": "اسم الحملة",
+  "campaignTitleHint": "مثلًا: أدوية الضغط لشهر رمضان",
+  "campaignDescription": "وصف الحملة",
+  "campaignKeywords": "الأدوية المطلوبة",
+  "campaignKeywordsHint": "افصل بينها بفاصلة، مثلًا: كونكور، أملوديبين",
+  "campaignTarget": "الهدف (عدد العلب)",
+  "campaignTargetInvalid": "اكتب رقم من 1 لـ 100000",
+  "campaignStarts": "من",
+  "campaignEnds": "لحد",
+  "campaignReviewNote": "الحملة هتظهر للناس بعد موافقة الإدارة.",
+  "campaignSubmittedTitle": "اتبعتت للمراجعة",
+  "campaignSubmittedBody": "هنبلّغك أول ما الإدارة توافق على الحملة.",
+  "campaignJoinLabel": "احسب تبرعك ضمن حملة",
+  "campaignNone": "من غير حملة",
+  "expiringTitle": "أدوية قرّبت صلاحيتها",
+  "expiringSub": "وزّعها الأول",
+  "expiringWithin": "خلال {months} شهر",
+  "@expiringWithin": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "expiringEmpty": "مفيش أدوية قرّبت تخلص",
+  "expiringEmptyBody": "كل الأدوية اللي في المخزن صلاحيتها لسه بعيدة.",
+  "expiringExplain": "{items} صنف ({boxes} علبة) في المخزن ومتسلمتش، وزّعهم بسرعة.",
+  "@expiringExplain": {
+    "placeholders": {
+      "items": {
+        "type": "int"
+      },
+      "boxes": {
+        "type": "int"
+      }
+    }
+  },
+  "expiringOpenRequests": "{count} طلب مفتوح ممكن يستفيد منه",
+  "@expiringOpenRequests": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expiringThisMonth": "الشهر ده",
+  "mapNearMe": "الأقرب ليّ",
+  "mapNearestTitle": "أقرب صيدلية",
+  "mapShowList": "عرض كقائمة",
+  "mapShowMap": "عرض على الخريطة",
+  "mapDirections": "الاتجاهات",
+  "mapHoursUnknown": "مواعيد العمل غير محددة",
+  "mapMeters": "{m} م",
+  "@mapMeters": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "mapKm": "{km} كم",
+  "@mapKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "mapLocationOff": "شغّل خدمة الموقع (GPS) الأول.",
+  "mapLocationDenied": "محتاجين إذن الموقع عشان نرتب الأماكن حسب الأقرب.",
+  "mapLocationError": "مقدرناش نحدد موقعك. جرّب تاني.",
+  "mapSomeWithoutPin": "{count} مكان من غير موقع على الخريطة — هتلاقيهم في القائمة.",
+  "@mapSomeWithoutPin": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "phoneLoginButton": "الدخول برقم الموبايل",
+  "phoneLoginTitle": "الدخول برقم الموبايل",
+  "phoneLoginSubtitle": "هنبعتلك كود في رسالة SMS. من غير باسورد.",
+  "phoneLoginChangeNumber": "تغيير الرقم",
+  "phoneLoginNote": "لو الرقم جديد هنعمل لك حساب جديد بيه. لو عندك حساب بالبريد ووثّقت الرقم ده عليه، هتدخل على نفس الحساب.",
+  "phoneLoginUseEmail": "الدخول بالبريد وكلمة المرور"
+}
