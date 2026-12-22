@@ -9,7 +9,14 @@
 | `migrations/20261207300000_broadcasts.sql` | الإشعارات الجماعية من لوحة التحكم (لكل المستخدمين أو لفئة/محافظة) + سجلها |
 | `migrations/20261207400000_engagement.sql` | «أثرك» والشارات، رابط الدعوة، قائمة انتظار دوا، إيصال التسليم بـ QR، حملات التبرع، تذكير الصلاحية، تنبيه المخزون القريب من الانتهاء، التقارير والخريطة الحرارية، الوضع الليلي وتكبير الخط |
 | `deploy-push.ps1` | سكربت بيفعّل إشعارات Push والتطبيق مقفول (أسرار + رفع الدالة + أمر الـ Webhook) |
-| `tests/security.test.mjs` | 289 اختبار أمان يشغّل الملفات على Postgres محلي (PGlite) |
+| `migrations/20261222000000_rebrand_hayat_lighairak.sql` | تغيير الاسم إلى «حياة لغيرك» |
+| `migrations/20261222100000_perf_security_hardening.sql` | فهارس الأداء وتشديد أمني |
+| `migrations/20261222200000_inventory_matching_ops.sql` | حجز المخزون بالكميات (بدون حجز مزدوج)، المطابقة، مركز العمليات، المدير الرئيسي |
+| `migrations/20261222300000_transparency_pages.sql` | صفحتا الشفافية وسياسة التبرع بالأدوية |
+| `tests/security.test.mjs` | 290 اختبار أمان على Postgres محلي (PGlite) |
+| `tests/inventory.test.mjs` | 75 اختبارًا للمخزون والمطابقة ومركز العمليات والمدير الرئيسي |
+| `tests/race.test.mjs` | اختبار حجز متزامن على PostgreSQL حقيقي (قاعدة مؤقتة فقط) |
+| `tests/perf.bench.mjs` | قياس زمن الاستعلامات ببيانات اصطناعية |
 
 > شغّل الملفات بالترتيب من الأقدم للأحدث، كل ملف مرة واحدة.
 
@@ -29,11 +36,17 @@ update public.profiles set role = 'admin', account_status = 'active', onboarded 
 where id = (select id from auth.users where email = 'YOUR_ADMIN_EMAIL');
 ```
 
-## تشغيل اختبارات الأمان محليًا
+## تشغيل الاختبارات محليًا
 ```bash
 cd supabase/tests
-npm init -y && npm i @electric-sql/pglite
-node security.test.mjs ../migrations/20261206000000_fayed_schema.sql ../migrations/20261207000000_onboarding_realtime.sql ../migrations/20261207100000_content_feedback_bans.sql ../migrations/20261207200000_app_config.sql ../migrations/20261207300000_broadcasts.sql ../migrations/20261207400000_engagement.sql ../migrations/20261222000000_rebrand_hayat_lighairak.sql
+npm i
+npm test            # security + inventory (كل الـ migrations بالترتيب)
+npm run bench       # قياس الأداء
+```
+
+اختبار التزامن يحتاج PostgreSQL حقيقيًا **فارغًا ومؤقتًا** (ينشئ أدوارًا وجداول، لا تشغّله على الإنتاج):
+```bash
+PG_URL=postgres://postgres@127.0.0.1:54329/postgres npm run test:race
 ```
 
 ## كيف يكتب التطبيق البيانات

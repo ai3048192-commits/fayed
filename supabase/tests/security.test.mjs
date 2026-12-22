@@ -1,7 +1,15 @@
 import { PGlite } from '@electric-sql/pglite';
 import fs from 'node:fs';
 
-const sqlPaths = process.argv.slice(2);
+// Migration files: the arguments, or every ../migrations/*.sql in order (npm on
+// Windows runs scripts through cmd.exe, which does not expand globs).
+function migrationPaths(args) {
+  const given = args.filter((a) => !a.includes('*'));
+  if (given.length) return given;
+  const dir = new URL('../migrations/', import.meta.url);
+  return fs.readdirSync(dir).filter((f) => f.endsWith('.sql')).sort().map((f) => decodeURIComponent(new URL(f, dir).pathname).replace(/^\/([A-Za-z]:)/, '$1'));
+}
+const sqlPaths = migrationPaths(process.argv.slice(2));
 const db = new PGlite();
 
 // ---- Supabase stubs -------------------------------------------------------
@@ -211,7 +219,10 @@ if (!engagement) {
   const again = await asUser('pharm', 'select public.confirm_handover($1) r', [code]);
   again.rows[0].r.ok === false ? (pass++, console.log('  ok    code cannot be reused')) : (fail++, console.log('  FAIL  reused code'));
   await rows('request fulfilled + receipt confirmed', () => admin(`select 1 from public.requests r join public.request_handovers h on h.request_id=r.id where r.id=$1 and r.status='fulfilled' and h.confirmed_by=$2`, [reqId, u('pharm')]), 1);
-  await rows('reserved donation dispensed', () => admin(`select 1 from public.donations where id=$1 and status='dispensed'`, [donId]), 1);
+  // 1 of the donation's 2 boxes was handed over: the other box stays listed
+  // (before 20261222200000 the whole donation was wrongly marked dispensed).
+  await rows('1 of 2 boxes consumed, donation still available', () => admin(`select 1 from public.donations d join public.catalog c on c.donation_id=d.id where d.id=$1 and d.status='available' and c.available_quantity=1`, [donId]), 1);
+  await rows('consumed reservation recorded', () => admin(`select 1 from public.stock_reservations where request_id=$1 and status='consumed' and quantity=1`, [reqId]), 1);
   await rows('donor told the box reached a patient', () => asUser('donor', `select 1 from public.notifications where type='donation_dispensed'`), 1);
   await admin(`insert into public.handover_failures (user_id) select $1 from generate_series(1,8)`, [u('pharm')]);
   await expectErr('brute force throttled', () => asUser('pharm', `select public.confirm_handover('000000000000')`), /محاولات/);

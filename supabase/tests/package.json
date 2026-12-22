@@ -1,0 +1,18 @@
+{
+  "name": "hayat-db-tests",
+  "private": true,
+  "type": "module",
+  "description": "Database security, inventory and concurrency tests for the Supabase migrations",
+  "scripts": {
+    "test": "node security.test.mjs && node inventory.test.mjs && node staff_tools.test.mjs && node messages.test.mjs",
+    "test:staff": "node staff_tools.test.mjs && node messages.test.mjs",
+    "test:security": "node security.test.mjs",
+    "test:inventory": "node inventory.test.mjs",
+    "test:race": "node race.test.mjs",
+    "bench": "node perf.bench.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "pg": "^8.23.1"
+  }
+}

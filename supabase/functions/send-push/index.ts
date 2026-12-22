@@ -124,6 +124,16 @@ async function accessToken(): Promise<string> {
   return cached.token;
 }
 
+// ------------------------------------------------------------- privacy
+// Lock screens are public. Bodies of request / donation / availability
+// notifications name medicines or carry a medical reason: push the title only,
+// the full text is in the app. Keep in sync with notificationBodyIsPrivate()
+// in mobile/lib/state/providers.dart.
+function bodyIsPrivate(n: NotificationRow): boolean {
+  return n.ref_type === "request" || n.ref_type === "donation" || n.type.startsWith("request_") ||
+    n.type.startsWith("donation_") || n.type.startsWith("availability") || n.type === "risk_flag";
+}
+
 // ---------------------------------------------------------------- send
 type SendResult = "ok" | "dead" | "error";
 
@@ -132,7 +142,7 @@ async function sendOne(
 ): Promise<SendResult> {
   const message = {
     token,
-    notification: { title: n.title, ...(n.body ? { body: n.body } : {}) },
+    notification: { title: n.title, ...(n.body && !bodyIsPrivate(n) ? { body: n.body } : {}) },
     data: { notification_id: n.id, route, type: n.type },
     android: {
       priority: "HIGH",
