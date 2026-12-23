@@ -71,13 +71,16 @@ class _StaffInventoryScreenState extends ConsumerState<StaffInventoryScreen> {
                 child: ListView(
                   padding: const EdgeInsets.all(Space.screen),
                   children: [
-                    GridView.count(
-                      crossAxisCount: 3,
+                    GridView(
+                      // Fixed tile height: tiles no longer grow with the screen width (tablets).
+                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 3,
+                        mainAxisSpacing: Space.gap,
+                        crossAxisSpacing: Space.gap,
+                        mainAxisExtent: 92,
+                      ),
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
-                      mainAxisSpacing: Space.gap,
-                      crossAxisSpacing: Space.gap,
-                      childAspectRatio: 1.2,
                       children: [
                         StatTile(label: l.invFree, value: '${_int(t['free'])}', tone: Tone.success),
                         StatTile(label: l.invReserved, value: '${_int(t['reserved'])}', tone: Tone.primary),
@@ -188,12 +191,14 @@ class _StaffReportScreenState extends ConsumerState<StaffReportScreen> {
               ];
               return RefreshIndicator(
                 onRefresh: () async => ref.invalidate(facilityReportProvider(_days)),
-                child: GridView.count(
+                child: GridView(
                   padding: const EdgeInsets.all(Space.screen),
-                  crossAxisCount: 2,
-                  mainAxisSpacing: Space.gap,
-                  crossAxisSpacing: Space.gap,
-                  childAspectRatio: 1.6,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: Space.gap,
+                    crossAxisSpacing: Space.gap,
+                    mainAxisExtent: 106,
+                  ),
                   children: [for (final (label, value, tone) in tiles) StatTile(label: label, value: value, tone: tone)],
                 ),
               );

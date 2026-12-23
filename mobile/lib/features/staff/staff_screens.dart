@@ -92,13 +92,16 @@ class StaffDashboardScreen extends ConsumerWidget {
                 ],
                 StatTile(label: l.staffTotalAssigned, value: '${items.length}', icon: AppIcons.inbox),
                 const SizedBox(height: Space.gap),
-                GridView.count(
-                  crossAxisCount: 2,
+                GridView(
+                  // Fixed tile height: tiles no longer grow with the screen width (tablets).
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: Space.gap,
+                    crossAxisSpacing: Space.gap,
+                    mainAxisExtent: 106,
+                  ),
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  mainAxisSpacing: Space.gap,
-                  crossAxisSpacing: Space.gap,
-                  childAspectRatio: 1.6,
                   children: [
                     StatTile(label: l.staffQueueNew, value: '$newCount', tone: Tone.info),
                     StatTile(label: l.staffQueueInReview, value: '$inReview', tone: Tone.primary),

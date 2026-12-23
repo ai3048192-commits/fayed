@@ -81,13 +81,16 @@ class ImpactScreen extends ConsumerWidget {
                 ]),
               ),
               const SizedBox(height: Space.section),
-              GridView.count(
-                crossAxisCount: 2,
+              GridView(
+                // Fixed tile height: tiles no longer grow with the screen width (tablets).
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisSpacing: Space.gap,
+                  crossAxisSpacing: Space.gap,
+                  mainAxisExtent: 112,
+                ),
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                mainAxisSpacing: Space.gap,
-                crossAxisSpacing: Space.gap,
-                childAspectRatio: 1.5,
                 children: [
                   StatTile(label: l.impactBoxes, value: _n(context, i.boxes), icon: AppIcons.packageCheck),
                   StatTile(label: l.impactPatients, value: _n(context, i.patients), icon: AppIcons.users, tone: Tone.success),
