@@ -14,7 +14,7 @@ Reviewed 2026-12-22 against official Google pages only:
 | Feature graphic | 1024×500, JPEG or 24-bit PNG, no alpha | 1024×500 24-bit PNG | READY |
 | Phone screenshots | 2–8, PNG/JPEG ≤8 MB, sides 320–3840, long side ≤2.3× short side; promotion needs ≥4 at ≥1080 px, 9:16 | 6 per language, 1080×1920, ≤420 KB | READY |
 | Target API | API 36 for new apps and updates from Aug 31, 2026 | targetSdk 36 | READY |
-| Account deletion | in-app path **and** a web link; Data safety deletion questions | request-only today; no web link | **BLOCKED** until real deletion ships |
+| Account deletion | in-app path **and** a web link; Data safety deletion questions | in-app deletion built (migration 600000, not applied to prod); no web link yet | **BLOCKED** until applied, tested and a web URL exists |
 | Health apps declaration | required for all apps, in App content | answers proposed in `STORE-LISTING.md` | NEEDS OWNER INPUT |
 | Data safety | must match the app | `DATA-SAFETY.md` matches the code | NEEDS OWNER INPUT (2 decisions) |
 | Privacy policy | public URL, consistent with the app | draft only | NEEDS OWNER INPUT |

@@ -2,7 +2,7 @@
 
 | Data | Table / bucket | Who can read it (RLS, tested) | Leaves to | Retention today |
 |---|---|---|---|---|
-| Name, governorate, role, avatar version | `profiles` | the user; admins; staff only via RPC for their own cases | Supabase | until deletion (⚠ deletion not executed yet) |
+| Name, governorate, role, avatar version | `profiles` | the user; admins; staff only via RPC for their own cases | Supabase | until deletion (immediate erase once migration 600000 is applied; the profile row is kept anonymised) |
 | Email, phone | `auth.users` | the user; admins via the panel | Supabase Auth, SMS provider (OTP) | same |
 | Request contact (full name, address, phone, patient name, relation) | `request_contacts` | the beneficiary; the facility pharmacist; **not** the doctor (`doctor CANNOT read contact`) | Supabase | not defined (owner) |
 | Medicine request, status, notes | `requests`, `request_events`, `request_notes` | the beneficiary (not notes); the assigned pharmacist and doctor; admins | Supabase | not defined |

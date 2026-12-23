@@ -24,4 +24,4 @@ Location (used on the device only, never sent), Contacts, Browsing History, Sear
 
 ## Consistency checks
 - `PrivacyInfo.xcprivacy` declares exactly these 10 types (Name, EmailAddress, PhoneNumber, PhysicalAddress, HealthInfo, PhotosorVideos, OtherUserContent, UserID, DeviceID, OtherDataTypes), all linked, none for tracking, purpose App Functionality. If this form changes, change the manifest too. The manifest still has to be **added to the Runner target in Xcode** (`../05-Release/IOS-RELEASE.md`).
-- Account deletion: Guideline 5.1.1(v) requires it **in the app**. See `APPLE-REVIEW-CHECK.md`.
+- Account deletion: Guideline 5.1.1(v) requires it **in the app**. See `APPLE-REVIEW-CHECK.md`. It is built (Account → «حذف الحساب», immediate, through `delete_my_account`), but works **only after migration `20261222600000_missing_pages.sql` is applied to production**. What is deleted and kept is listed in `../01-Google-Play/DATA-SAFETY.md` §Data deletion. Do not submit for review before checking it on production with a test account.

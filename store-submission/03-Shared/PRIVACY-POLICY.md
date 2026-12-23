@@ -41,8 +41,11 @@
 [يحددها المالك والمستشار القانوني: مثلًا، الروشتات حتى إغلاق الطلب + X شهرًا، وسجل التدقيق Y سنوات، والحساب حتى حذفه.]
 
 ### 6. حذف الحساب
-يمكنك حذف حسابك من داخل التطبيق: «حسابي» ← «حذف الحساب»، أو بطلب من [رابط صفحة الحذف على الويب]. يُحذف [ما يحدده المالك وفق ما يطبّقه النظام فعليًا]، ويُحتفظ فقط بما يلزم قانونًا ([يحدده المالك]) لمدة [المدة].
-> ⚠ لا تنشر هذا البند قبل أن يعمل الحذف الفعلي. اليوم يسجّل التطبيق طلب الحذف فقط.
+يمكنك حذف حسابك من داخل التطبيق: «حسابي» ← «حذف الحساب»، أو بطلب من [رابط صفحة الحذف على الويب]. الحذف فوري ونهائي:
+- **نحذف:** صورتك الشخصية، وصور الروشتات والتبرعات وملفات الترخيص، وبيانات التواصل الخاصة بالتسليم (الاسم والهاتف والعنوان واسم المريض)، ورقم الترخيص المهني، ورموز الإشعارات، والإشعارات، وقوائم الانتظار والتذكيرات، وملاحظاتك المكتوبة في الطلبات والتبرعات، والآراء التي أرسلتها. ونحذف بريدك ورقم هاتفك من بيانات الدخول، وتُغلق كل جلساتك.
+- **نلغي:** طلباتك المفتوحة، والتبرعات التي لم تُستلم بعد.
+- **نحتفظ دون بيانات تعرّف بك:** سجلات الطلبات والتبرعات المنفّذة لتتبّع الأدوية والمخزون، وسجل التدقيق الأمني، وسجلات البلاغات والحظر، وذلك لمدة [المدة التي يحددها المالك والمستشار القانوني].
+> ⚠ لا تنشر هذا البند قبل تطبيق ترحيل الحذف (`20261222600000_missing_pages.sql`) على الإنتاج وتجربته بحساب اختباري.
 
 ### 7. حقوقك
 الاطلاع على بياناتك وتصحيحها وحذفها، والتواصل معنا على [البريد]. [أضف ما يلزم وفق القانون المصري لحماية البيانات الشخصية رقم 151 لسنة 2020، إن انطبق، بعد المراجعة القانونية.]
@@ -88,8 +91,11 @@ Encryption in transit (HTTPS); database-level permissions so each user sees only
 [To be set by the owner and legal adviser.]
 
 ### 6. Account deletion
-Delete your account in the app: My account → Delete account, or at [web deletion URL]. We delete [scope as actually implemented] and keep only what the law requires ([which]) for [period].
-> ⚠ Do not publish this section until deletion actually works.
+Delete your account in the app: My account → Delete account, or at [web deletion URL]. Deletion is immediate and permanent:
+- **We delete:** your profile photo; prescription, donation and licence files; handover contact details (name, phone, address, patient name); your professional licence number; push tokens and notifications; waitlists and reminders; free text you wrote on requests and donations; feedback you sent. Your email and phone are removed from your sign-in record and all sessions are ended.
+- **We cancel:** your open requests and donations not yet received.
+- **We keep, without anything that identifies you:** completed request and donation records (for medicine and stock traceability), the security audit log, and report and ban records, for [period set by the owner and legal adviser].
+> ⚠ Do not publish this section until the deletion migration (`20261222600000_missing_pages.sql`) is applied to production and tested with a test account.
 
 ### 7. Your rights
 Access, correction and deletion: [email]. [Add rights under Egypt's Personal Data Protection Law No. 151 of 2020 if applicable, after legal review.]

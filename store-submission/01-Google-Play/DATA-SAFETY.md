@@ -8,7 +8,7 @@
 |---|---|---|
 | Does your app collect or share any of the required user data types? | **Yes** | see below |
 | Is all user data collected by your app encrypted in transit? | **Yes** (HTTPS/TLS only: Supabase, Firebase, OpenStreetMap tiles) | `Env.supabaseUrl` must be `https://` (`env.dart`); the in-app Security page |
-| Do you provide a way for users to request that their data is deleted? | ⚠ **Yes, but only once account deletion actually runs.** Today the app only records a request (`request_account_deletion()`), and the privacy page promises deletion within 30 days. A real deletion RPC is being added in `20261222600000_missing_pages.sql`. Google also requires a **public web URL** for deletion requests | `account_screens.dart`, `request_account_deletion` |
+| Do you provide a way for users to request that their data is deleted? | ⚠ **Yes, once migration `20261222600000_missing_pages.sql` is applied to production** (not applied yet). The code exists: in-app immediate deletion (`delete_my_account('DELETE')`, see the section below). Still missing: the **public web URL** for deletion requests that Google requires | `security_screens.dart`, `user_repository.dart` `deleteAccount()`, `private.erase_account()` |
 | Independent security review | No (not done; MASA is optional) | — |
 
 ## Data types
@@ -33,6 +33,19 @@
 
 **Map tiles:** the map loads tiles from `tile.openstreetmap.org`, which sees the device's IP address and the map area viewed. No user data is sent. Mention it in the privacy policy.
 
-## Data deletion section (fill in after the deletion RPC ships)
-- Delete account URL: ⚠ REQUIRED FROM OWNER (a public page, for example on the future Hostinger domain).
-- What is deleted and what is kept, and for how long: must match the implemented RPC and the privacy policy (see `03-Shared/REQUIRED-FROM-OWNER.md` §Shared 6).
+## Data deletion section
+Source: `private.erase_account()` in `supabase/migrations/20261222600000_missing_pages.sql` (checked 2026-12-23). **Valid only after that migration is applied to production.**
+
+- **Delete account URL:** ⚠ REQUIRED FROM OWNER. No public web page exists yet. Google requires one outside the app (for example on the future Hostinger domain). A form that emails the admin is enough; the admin then erases the account from the panel page `/deletions`.
+- **In-app path:** Account → «حذف الحساب» (also from the suspended-account screen). The user types the confirm word. The app deletes the user's files through the Storage API, then calls `delete_my_account('DELETE')`. Deletion is **immediate**, with no 30-day queue.
+- **Deleted:**
+  - Files: profile photo, prescription photos, donation photos, licence files.
+  - Handover contact details (`request_contacts`: name, phone, address, patient), professional record (licence number), push tokens, notifications, waitlist, expiry reminders, feedback, handover-failure records.
+  - Free text: request notes, info responses, appeal reasons, donation storage notes.
+  - Sign-in: email replaced with `<id>@deleted.invalid`, phone and metadata cleared, password and tokens blanked, sessions, identities and MFA removed, account banned.
+- **Anonymised and kept (no personal data):** the profile row (name becomes «حساب محذوف», governorate, preferences, facility and invite code cleared).
+- **Cancelled:** open requests (reserved stock is released). Donations not yet accepted are withdrawn.
+- **Kept:** request and donation rows without personal data (medicine and stock traceability), the security audit log, reports and ban records, and accepted or delivered donation history.
+- **Retention period for kept records:** ⚠ REQUIRED FROM OWNER / legal (see `03-Shared/REQUIRED-FROM-OWNER.md` §Shared 6).
+- **Form answer:** "Users can request that data be deleted" = **Yes**. Mark the data types above as deleted, except "App interactions" (audit log), which is kept for security and compliance.
+- **Caveat:** if the database role cannot write `auth.users` in production, the panel warns and the sign-in record must be removed by hand in Supabase Auth. Check this once on production after the migration.
