@@ -1,0 +1,11 @@
+Google Play has no keyword field. Search ranking comes from the title, short
+description and full description. The terms below already appear in those
+texts. Do not add a keyword list to the description (Google Play's metadata
+policy forbids keyword stuffing).
+
+AR: تبرع بالأدوية، أدوية زائدة، طلب دواء، صيدلية، جمعية خيرية، روشتة، دواء مجاني، مصر
+EN: medicine donation, donate medicine, unused medicine, request medicine, pharmacy, charity, prescription, Egypt
+
+Play Console "Tags" (choose in Store settings, up to 5, from Google's list):
+REQUIRED FROM OWNER: pick from the list Play Console shows for the chosen
+category. Suggested if offered: Medical, Charity / Donations, Health.

@@ -1,0 +1,69 @@
+===== AR (ar) =====
+حياة لغيرك منصة مجانية تربط من عنده أدوية زائدة سليمة بمن يحتاجها، عبر صيدليات وجمعيات معتمدة. كل علبة وكل طلب يراجعه صيدلي مرخّص قبل أن يصل لأي شخص.
+
+عندك أدوية زائدة في البيت؟
+• سجّل الدواء بصوره وتاريخ صلاحيته في دقائق.
+• اختر صيدلية معتمدة قريبة لتسليمه.
+• يفحص الصيدلي العبوة بنفسه (الصلاحية، وسلامة العبوة، وظروف التخزين) قبل أن تصبح متاحة.
+• يصلك إشعار عندما يصل دواؤك لمريض يحتاجه.
+
+محتاج دواء؟
+• ابحث في الأدوية المتاحة بالاسم أو المادة الفعالة أو المحافظة.
+• قدّم طلبك وارفع الروشتة عند الحاجة.
+• تابع حالة طلبك خطوة بخطوة.
+• استلم الدواء من الصيدلية بإيصال QR خاص بك لا يُستخدم إلا مرة واحدة.
+• لم تجد الدواء؟ انضم لقائمة الانتظار ليصلك إشعار عند توفره.
+
+أمان وخصوصية
+• الروشتات والمستندات محفوظة في مساحة خاصة، ولا يراها إلا الصيدلي أو الطبيب المسؤول عن طلبك.
+• الإشعارات على شاشة القفل لا تعرض تفاصيل طبية.
+• حسابات الصيادلة والأطباء والمنشآت لا تُفعَّل إلا بعد مراجعة تراخيصها.
+• النظام لا يستبدل دواءً بآخر من تلقاء نفسه، وأي بديل يحتاج قرار صيدلي وسببًا مكتوبًا.
+
+مميزات أخرى
+• خريطة الصيدليات والجمعيات المعتمدة.
+• حملات تبرع تنظمها جمعيات معتمدة.
+• تذكير بانتهاء صلاحية أدويتك في البيت.
+• صفحة «أثرك» لتعرف كم علبة وصلت لمن يحتاجها.
+• صفحات الشفافية وسياسة التبرع.
+• العربية والإنجليزية، والوضع الفاتح والداكن.
+
+للصيدليات والجمعيات
+مراجعة التبرعات والطلبات، ومطابقة الطلب مع المخزون المتاح وحجز الكمية، ومخزون المنشأة وتقرير نشاطها، والتسليم بمسح QR.
+
+تنبيه مهم: حياة لغيرك لا تبيع الأدوية ولا توصّلها، ولا تقدم استشارات طبية. صرف أي دواء يتم فقط من خلال صيدلي في منشأة معتمدة. في الحالات الطارئة تواصل مع الطوارئ أو طبيبك فورًا.
+
+===== EN (en-US) =====
+Life for Others is a free platform that connects people who have unused, sealed medicine with people who need it, through approved pharmacies and charities. Every box and every request is checked by a licensed pharmacist before it reaches anyone.
+
+Have spare medicine at home?
+• Register a medicine with photos and its expiry date in minutes.
+• Choose an approved pharmacy near you to hand it in.
+• The pharmacist inspects the package in person (expiry, seal, storage) before it becomes available.
+• Get notified when your medicine reaches a patient.
+
+Need a medicine?
+• Search available medicines by name, active ingredient or governorate.
+• Submit a request and upload your prescription when needed.
+• Track your request step by step.
+• Pick up your medicine at the pharmacy with your own one-time QR receipt.
+• Not available yet? Join the waitlist and get notified when it is.
+
+Safety and privacy
+• Prescriptions and documents are stored privately and are visible only to the pharmacist or doctor handling your request.
+• Lock-screen notifications never show medical details.
+• Pharmacist, doctor and facility accounts are activated only after their licences are reviewed.
+• The system never swaps one medicine for another on its own: a substitute needs a pharmacist's decision and a written reason.
+
+More
+• Map of approved pharmacies and charities.
+• Donation campaigns run by approved charities.
+• Expiry reminders for the medicine you keep at home.
+• "Your impact": see how many boxes reached people in need.
+• Transparency and donation policy pages.
+• Arabic and English, light and dark mode.
+
+For pharmacies and charities
+Review donations and requests, match a request with available stock and reserve the quantity, view facility stock and an activity report, and hand over by scanning the QR receipt.
+
+Important: Life for Others does not sell or deliver medicine and does not give medical advice. Medicine is dispensed only by a pharmacist at an approved facility. In an emergency, contact emergency services or your doctor immediately.

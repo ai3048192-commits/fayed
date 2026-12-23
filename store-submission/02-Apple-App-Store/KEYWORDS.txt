@@ -1,0 +1,4 @@
+===== AR (limit 100 bytes; Arabic letters take 2 bytes each) =====
+تبرع,أدوية,دواء,صيدلية,روشتة,جمعية,خير
+===== EN (limit 100 bytes) =====
+medicine,donation,donate,pharmacy,prescription,charity,drugs,unused,free,request,egypt,health

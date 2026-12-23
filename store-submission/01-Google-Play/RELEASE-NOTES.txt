@@ -1,0 +1,16 @@
+<ar>
+الإصدار الأول من حياة لغيرك:
+• التبرع بالأدوية الزائدة عبر صيدليات معتمدة
+• طلب الأدوية ومتابعة الطلب خطوة بخطوة
+• الاستلام بإيصال QR
+• البحث في الأدوية المتاحة وخريطة المنشآت
+• صفحات الشفافية وسياسة التبرع
+</ar>
+<en-US>
+First release of Life for Others:
+• Donate spare medicine through approved pharmacies
+• Request medicine and track it step by step
+• Pick up with a QR receipt
+• Search available medicine and a map of facilities
+• Transparency and donation policy pages
+</en-US>
