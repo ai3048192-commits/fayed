@@ -4,7 +4,7 @@
 |---|---|---|
 | 1 | Code on Git (`origin/main`), no secrets | READY (see `docs/reports/HAYAT_GIT_RELEASE_REPORT.md`) |
 | 2 | Database backup, verified by restore | READY (post-migration backup; `HAYAT_BACKUP_RECOVERY_REPORT.md`) |
-| 3 | Migrations 100000–400000 on production | applied outside this session; verified read-only. Who applied them: NEEDS OWNER INPUT |
+| 3 | Migrations 100000–400000 on production | applied by the owner in the Supabase SQL Editor (2026-12-22 07:28 UTC, session 97148a47); verified read-only. READY |
 | 4 | Migration 600000 (missing pages, account deletion) | written by another session. Deletion scope checked against the SQL and copied into Data safety and the privacy policy. Not applied to prod. NOT TESTED |
 | 5 | DB tests (290 + 91 + 42 + 147), race test 11, replica probes 24 | READY |
 | 6 | Flutter analyze + 51 tests | READY |
